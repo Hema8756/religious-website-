@@ -1,0 +1,15 @@
+{
+  "name": "نُورُ الْإِيمَانِ — القرآن والأذكار",
+  "short_name": "نور الإيمان",
+  "description": "رفيقك للقرآن الكريم والأذكار والتفسير والأحاديث.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10100f",
+  "theme_color": "#10100f",
+  "icons": [
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
