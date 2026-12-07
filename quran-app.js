@@ -3,6 +3,8 @@
 
   var AYAHS_PER_PAGE = 10;
   var MP3QURAN_API = "https://mp3quran.net/api/v3/reciters?language=ar";
+  var LAST_SURAH_KEY = "noor_last_surah";
+  var SITE_URL = "https://hema8756.github.io/religious-website-/";
 
   var recitersList = [];
   var filteredReciters = [];
@@ -12,6 +14,53 @@
   var totalPages = 0;
 
   var els = {};
+
+  function getLastSurah() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(LAST_SURAH_KEY) || "null");
+      if (saved && typeof saved.number === "number" && typeof saved.page === "number") return saved;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveLastSurah() {
+    if (!currentSurah) return;
+    try {
+      localStorage.setItem(LAST_SURAH_KEY, JSON.stringify({ number: currentSurah.number, page: currentPage }));
+    } catch (e) {}
+  }
+
+  function showResumeBanner() {
+    var banner = document.getElementById("resumeSurahBanner");
+    var saved = getLastSurah();
+    if (!banner || !saved || !surahs || !surahs[saved.number - 1]) { if (banner) banner.style.display = "none"; return; }
+    var s = surahs[saved.number - 1];
+    var total = Math.max(1, Math.ceil(s.ayahs.length / AYAHS_PER_PAGE));
+    var page = Math.min(saved.page, total - 1);
+    document.getElementById("resumeSurahText").textContent =
+      "كنت في سورة " + s.name + " — صفحة " + (page + 1) + " من " + total;
+    banner.style.display = "";
+    document.getElementById("resumeSurahBtn").onclick = function () {
+      banner.style.display = "none";
+      openSurah(saved.number, page);
+      document.getElementById("surahViewCard").scrollIntoView({ behavior: "smooth" });
+    };
+  }
+
+  function shareAyahPage() {
+    if (!currentSurah) return;
+    var start = currentPage * AYAHS_PER_PAGE;
+    var end = Math.min(start + AYAHS_PER_PAGE, currentSurah.ayahs.length);
+    var lines = [];
+    for (var i = start; i < end; i++) {
+      var ayah = currentSurah.ayahs[i];
+      lines.push(ayah.text + " ﴿" + ayah.numberInSurah + "﴾");
+    }
+    var text = "سورة " + currentSurah.name + " — الآيات " + (start + 1) + " إلى " + end +
+      "\n\n" + lines.join("\n") +
+      "\n\n— من موقع نُورُ الْإِيمَانِ\n" + SITE_URL + "quran.html";
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+  }
 
   function pad3(n) {
     n = String(n);
@@ -158,10 +207,11 @@
     }
   }
 
-  function openSurah(number) {
+  function openSurah(number, startPage) {
     currentSurah = surahs[number - 1];
-    currentPage = 0;
+    currentPage = (typeof startPage === "number" && startPage >= 0) ? startPage : 0;
     totalPages = Math.max(1, Math.ceil(currentSurah.ayahs.length / AYAHS_PER_PAGE));
+    if (currentPage >= totalPages) currentPage = totalPages - 1;
 
     els.surahCurrentName.textContent = currentSurah.name;
     els.surahCurrentInfo.textContent = (currentSurah.revelationType === "Meccan" ? "مكية" : "مدنية") + " — " + currentSurah.ayahs.length + " آية";
@@ -187,6 +237,7 @@
     els.ayahPageInfo.textContent = (currentPage + 1) + " / " + totalPages;
     els.ayahPrevBtn.disabled = currentPage <= 0;
     els.ayahNextBtn.disabled = currentPage >= totalPages - 1;
+    saveLastSurah();
   }
 
   function backToIndex() {
@@ -218,11 +269,13 @@
     els.ayahNextBtn = document.getElementById("ayahNextBtn");
     els.ayahPageInfo = document.getElementById("ayahPageInfo");
     els.backToIndexBtn = document.getElementById("backToIndexBtn");
+    els.shareAyahBtn = document.getElementById("shareAyahBtn");
     els.reloadAudioBtn = document.getElementById("reloadAudioBtn");
     els.emptyState = document.getElementById("quranEmptyState");
 
     renderSurahList();
     fetchReciters();
+    showResumeBanner();
 
     els.toggle.addEventListener("click", function (e) { e.stopPropagation(); toggleList(); });
     els.search.addEventListener("focus", openList);
@@ -239,6 +292,7 @@
     els.ayahPrevBtn.addEventListener("click", function () { if (currentPage > 0) { currentPage--; renderAyahPage(); } });
     els.ayahNextBtn.addEventListener("click", function () { if (currentPage < totalPages - 1) { currentPage++; renderAyahPage(); } });
     els.backToIndexBtn.addEventListener("click", backToIndex);
+    els.shareAyahBtn.addEventListener("click", shareAyahPage);
     els.reloadAudioBtn.addEventListener("click", function () { els.audio.load(); els.audio.play().catch(function () {}); });
   }
 

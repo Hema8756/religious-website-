@@ -5,6 +5,44 @@
   var items = [];
   var currentIndex = 0;
   var fontSize = 1.3;
+  var LAST_ZIKR_KEY = "noor_last_zikr";
+  var SITE_URL = "https://hema8756.github.io/religious-website-/";
+
+  function getLastZikr() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(LAST_ZIKR_KEY) || "null");
+      if (saved && typeof saved.index === "number") return saved;
+    } catch (e) {}
+    return null;
+  }
+
+  function saveLastZikr() {
+    try {
+      localStorage.setItem(LAST_ZIKR_KEY, JSON.stringify({ cat: currentCat, index: currentIndex }));
+    } catch (e) {}
+  }
+
+  function catTitle(catKey) {
+    var data = window.azkarStaticData ? window.azkarStaticData[catKey] : null;
+    return data ? data.title : catKey;
+  }
+
+  function showResumeBanner(saved) {
+    var banner = document.getElementById("resumeZikrBanner");
+    if (!saved) saved = getLastZikr();
+    if (!banner || !saved || saved.cat === currentCat) { if (banner) banner.style.display = "none"; return; }
+    document.getElementById("resumeZikrText").textContent =
+      "كنت في " + catTitle(saved.cat) + " — الذكر " + (saved.index + 1);
+    banner.style.display = "";
+    document.getElementById("resumeZikrBtn").onclick = function () {
+      banner.style.display = "none";
+      try { localStorage.setItem(LAST_ZIKR_KEY, JSON.stringify(saved)); } catch (e) {}
+      document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.toggle("active", b.dataset.cat === saved.cat); });
+      currentCat = saved.cat;
+      loadCategory(currentCat);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+  }
 
   function getQueryCat() {
     var params = new URLSearchParams(window.location.search);
@@ -13,13 +51,16 @@
 
   function init() {
     currentCat = getQueryCat();
+    var savedBeforeLoad = getLastZikr();
     setupTabs();
     loadCategory(currentCat);
 
     document.getElementById("prevZikrBtn").addEventListener("click", prevZikr);
     document.getElementById("nextZikrBtn").addEventListener("click", nextZikr);
     document.getElementById("copyZikrBtn").addEventListener("click", copyZikr);
+    document.getElementById("shareZikrBtn").addEventListener("click", shareZikr);
     document.getElementById("resetCatBtn").addEventListener("click", resetCategory);
+    showResumeBanner(savedBeforeLoad);
 
     document.getElementById("incFontBtn").addEventListener("click", function () { changeFont(0.1); });
     document.getElementById("decFontBtn").addEventListener("click", function () { changeFont(-0.1); });
@@ -34,6 +75,8 @@
         btn.classList.add("active");
         currentCat = btn.dataset.cat;
         loadCategory(currentCat);
+        var banner = document.getElementById("resumeZikrBanner");
+        if (banner) banner.style.display = "none";
       });
     });
   }
@@ -57,12 +100,17 @@
     });
 
     currentIndex = 0;
+    var saved = getLastZikr();
+    if (saved && saved.cat === catKey && saved.index < items.length) {
+      currentIndex = saved.index;
+    }
     renderCurrentZikr();
   }
 
   function renderCurrentZikr() {
     if (!items.length) return;
     var item = items[currentIndex];
+    saveLastZikr();
     var card = document.getElementById("cardA");
 
     card.innerHTML =
@@ -106,6 +154,17 @@
       btn.textContent = "تم النسخ!";
       setTimeout(function () { btn.textContent = "نسخ"; }, 1500);
     }
+  }
+
+  function shareZikr() {
+    var item = items[currentIndex];
+    if (!item) return;
+    var data = window.azkarStaticData ? window.azkarStaticData[currentCat] : null;
+    var text = item.text;
+    if (item.fadl) text += "\n\n" + item.fadl;
+    text += "\n\n— من موقع نُورُ الْإِيمَانِ" + (data ? " | " + data.title : "") +
+      "\n" + SITE_URL + "zikr.html?cat=" + currentCat;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
   }
 
   function resetCategory() {
