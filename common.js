@@ -145,6 +145,15 @@
     });
   }
 
+  // كارت المطور (Uiverse): الضغط على الكارت في الموبايل = تأثير الـ hover
+  var devUiverseCard = document.getElementById("devUiverseCard");
+  if (devUiverseCard) {
+    devUiverseCard.addEventListener("click", function (e) {
+      if (e.target.closest("a, button")) return;
+      devUiverseCard.classList.toggle("tapped");
+    });
+  }
+
   // IndexedDB — تحديث الإصدار والمخازن
   var DB_NAME = "noor_al_iman_db";
   var DB_VERSION = 3;
