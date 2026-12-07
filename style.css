@@ -55,6 +55,58 @@ body.light-theme {
   --shadow-card: 0 10px 26px -10px rgba(90, 70, 20, 0.22);
 }
 
+/* ---------- الثيم الورقي (بيج دافئ) ---------- */
+body.theme-sepia {
+  --void-1: #F3EAD3;
+  --void-2: #EADFC2;
+  --panel: rgba(255, 251, 238, 0.8);
+  --panel-solid: #FFF9E9;
+  --card-bg: linear-gradient(155deg, rgba(255, 251, 238, 0.95) 0%, rgba(247, 238, 214, 0.98) 100%);
+  --card-bg-hover: linear-gradient(155deg, #FFFFFF 0%, #F6EDD2 100%);
+  --card-bg-done: linear-gradient(155deg, rgba(201, 162, 39, 0.25) 0%, rgba(247, 238, 214, 0.9) 100%);
+  --gold-deep: #8A6D1F;
+  --gold: #A8842A;
+  --gold-bright: #8A6D1F;
+  --gold-pale: #6B5312;
+  --border-gold: rgba(138, 109, 31, 0.25);
+  --border-gold-bright: rgba(138, 109, 31, 0.55);
+  --ink: #3A2E17;
+  --ink-muted: #77683F;
+  --ink-faint: #9A8A64;
+  --shadow-deep: 0 24px 60px -14px rgba(90, 70, 20, 0.25);
+  --shadow-card: 0 10px 26px -10px rgba(90, 70, 20, 0.22);
+}
+body.theme-sepia .pattern-overlay { opacity: 0.08; }
+body.theme-sepia .tab-btn.active { color: #2b2110; }
+body.theme-sepia .count-btn { color: #2b2110; }
+body.theme-sepia .play-surah-btn, body.theme-sepia .reload-audio-btn { color: #2b2110; }
+body.theme-sepia .custom-dhikr-add { color: #2b2110; }
+
+/* ---------- الثيم الأخضر (داكن إسلامي) ---------- */
+body.theme-green {
+  --void-1: #06130C;
+  --void-2: #0A1F14;
+  --panel: rgba(13, 32, 22, 0.72);
+  --panel-solid: #0C1F15;
+  --card-bg: linear-gradient(155deg, rgba(17, 40, 27, 0.92) 0%, rgba(8, 20, 13, 0.96) 100%);
+  --card-bg-hover: linear-gradient(155deg, rgba(22, 50, 34, 0.95) 0%, rgba(11, 26, 17, 0.98) 100%);
+  --card-bg-done: linear-gradient(155deg, rgba(20, 60, 40, 0.55) 0%, rgba(10, 22, 15, 0.9) 100%);
+  --gold-deep: #1E7A52;
+  --gold: #34B981;
+  --gold-bright: #7BE3B8;
+  --gold-pale: #C9F2DD;
+  --border-gold: rgba(52, 185, 129, 0.22);
+  --border-gold-bright: rgba(123, 227, 184, 0.55);
+  --ink: #EAF7F0;
+  --ink-muted: #93B8A6;
+  --ink-faint: #6E9682;
+  --glow-gold: 0 0 0 1px var(--border-gold-bright), 0 0 24px -4px rgba(52, 185, 129, 0.35);
+}
+
+/* ---------- اسم الثيم الحالي بجانب زرار التبديل ---------- */
+.theme-btn .btn-content { display: inline-flex; align-items: center; gap: 6px; }
+.theme-name-label { font-size: 0.75rem; font-weight: 700; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
