@@ -1,5 +1,3 @@
----
-
 ## 🌙 About Noor Al-Iman
 
 <p align="center">
