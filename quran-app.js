@@ -84,6 +84,83 @@
     return n;
   }
 
+  // ---------- المشغل الصوتي المخصص ----------
+  var PLAY_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  var PAUSE_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  var VOLUME_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+  var MUTE_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>';
+
+  function formatTime(s) {
+    if (!isFinite(s) || s === null || s === undefined) return "0:00";
+    s = Math.floor(s);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var mm = h ? String(m).padStart(2, "0") : String(m);
+    var ss = String(sec).padStart(2, "0");
+    return h ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+  }
+
+  function updatePlayIcon() {
+    if (!els.audioPlayBtn) return;
+    var playing = els.audio && !els.audio.paused && !els.audio.ended;
+    els.audioPlayBtn.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
+    els.audioPlayBtn.setAttribute("aria-label", playing ? "إيقاف مؤقت" : "تشغيل");
+  }
+
+  function updateProgress() {
+    if (!els.audioProgress || !els.audio) return;
+    var dur = els.audio.duration;
+    var cur = els.audio.currentTime || 0;
+    var pct = (dur && isFinite(dur) && dur > 0) ? (cur / dur) * 100 : 0;
+    els.audioProgress.style.width = pct + "%";
+    if (els.audioThumb) els.audioThumb.style.left = pct + "%";
+    if (els.audioTime) els.audioTime.textContent = formatTime(cur) + " / " + formatTime(dur);
+  }
+
+  function seekFromEvent(e) {
+    if (!els.audio || !els.audio.duration || !isFinite(els.audio.duration)) return;
+    var rect = els.audioTrack.getBoundingClientRect();
+    var ratio = (e.clientX - rect.left) / rect.width;
+    ratio = Math.max(0, Math.min(1, ratio));
+    els.audio.currentTime = ratio * els.audio.duration;
+    updateProgress();
+  }
+
+  function setupAudioPlayer() {
+    if (!els.audioPlayBtn || !els.audio) return;
+    els.audioPlayBtn.addEventListener("click", function () {
+      if (!els.audio.getAttribute("src")) return;
+      if (els.audio.paused) { els.audio.play().catch(function () {}); }
+      else { els.audio.pause(); }
+    });
+    els.audio.addEventListener("play", updatePlayIcon);
+    els.audio.addEventListener("pause", updatePlayIcon);
+    els.audio.addEventListener("ended", updatePlayIcon);
+    els.audio.addEventListener("timeupdate", updateProgress);
+    els.audio.addEventListener("loadedmetadata", updateProgress);
+    if (els.audioMuteBtn) {
+      els.audioMuteBtn.addEventListener("click", function () {
+        els.audio.muted = !els.audio.muted;
+        els.audioMuteBtn.innerHTML = els.audio.muted ? MUTE_ICON : VOLUME_ICON;
+        els.audioMuteBtn.setAttribute("aria-label", els.audio.muted ? "إلغاء الكتم" : "كتم الصوت");
+      });
+    }
+    if (els.audioTrack) {
+      var scrubbing = false;
+      els.audioTrack.addEventListener("pointerdown", function (e) {
+        scrubbing = true;
+        if (els.audioTrack.setPointerCapture) { try { els.audioTrack.setPointerCapture(e.pointerId); } catch (err) {} }
+        seekFromEvent(e);
+      });
+      els.audioTrack.addEventListener("pointermove", function (e) { if (scrubbing) seekFromEvent(e); });
+      els.audioTrack.addEventListener("pointerup", function () { scrubbing = false; });
+      els.audioTrack.addEventListener("pointercancel", function () { scrubbing = false; });
+    }
+    updatePlayIcon();
+    updateProgress();
+  }
+
   function fetchReciters() {
     els.reciterStatus.textContent = "جاري جلب قائمة القراء...";
     
@@ -301,6 +378,12 @@
     els.reciterSearchInput = document.getElementById("reciterSearchInput");
     els.reciterStatus = document.getElementById("reciterStatus");
     els.audio = document.getElementById("quranAudio");
+    els.audioPlayBtn = document.getElementById("audioPlayBtn");
+    els.audioTrack = document.getElementById("audioTrack");
+    els.audioProgress = document.getElementById("audioProgress");
+    els.audioThumb = document.getElementById("audioThumb");
+    els.audioTime = document.getElementById("audioTime");
+    els.audioMuteBtn = document.getElementById("audioMuteBtn");
     els.selectCard = document.querySelector(".quran-select-card");
     els.viewCard = document.getElementById("surahViewCard");
     els.surahTitle = document.getElementById("surahTitle");
@@ -316,6 +399,7 @@
     renderSurahList();
     fetchReciters();
     showResumeBanner();
+    setupAudioPlayer();
 
     els.toggle.addEventListener("click", function (e) { e.stopPropagation(); toggleList(); });
     els.search.addEventListener("focus", openList);

@@ -596,6 +596,46 @@ body.light-theme .custom-dhikr-add { color: #221a06; }
 a.home-card { text-decoration: none; color: inherit; }
 .home-card:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 
+/* ---------- المشغل الصوتي المخصص ---------- */
+.quran-audio-element { display: none; }
+.audio-player {
+  display: flex; align-items: center; gap: 12px;
+  margin-top: 10px; padding: 8px 14px;
+  background: var(--panel); border: 1px solid var(--border-gold); border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+.audio-play-btn {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: none;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #211a06; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: var(--glow-gold);
+}
+.audio-play-btn:hover { transform: scale(1.06); }
+.audio-play-btn .icon-svg { width: 20px; height: 20px; }
+.audio-track {
+  position: relative; flex: 1; height: 6px; border-radius: 999px;
+  background: rgba(128, 128, 128, 0.28); cursor: pointer; direction: ltr;
+  touch-action: none;
+}
+.audio-progress {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+}
+.audio-thumb {
+  position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--gold-bright); box-shadow: 0 0 0 3px rgba(233, 203, 110, 0.25);
+  pointer-events: none;
+}
+.audio-time { font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; direction: ltr; }
+.audio-mute-btn {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: transparent; border: 1px solid var(--border-gold); color: var(--gold-bright);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.audio-mute-btn:hover { border-color: var(--border-gold-bright); }
+.audio-mute-btn .icon-svg { width: 17px; height: 17px; }
+
 /* ---------- عرض المصحف ---------- */
 .mushaf-page {
   background: linear-gradient(160deg, #FBF5DF 0%, #F6EDCB 100%);

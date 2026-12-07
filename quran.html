@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -78,7 +78,20 @@
     <select id="reciterSelect" class="quran-select">
       <option value="">جاري تحميل القراء من API...</option>
     </select>
-    <audio id="quranAudio" controls class="quran-audio-element"></audio>
+    <audio id="quranAudio" class="quran-audio-element" preload="metadata"></audio>
+    <div class="audio-player" id="audioPlayer">
+      <button class="audio-play-btn" id="audioPlayBtn" aria-label="تشغيل">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <div class="audio-track" id="audioTrack">
+        <div class="audio-progress" id="audioProgress"></div>
+        <div class="audio-thumb" id="audioThumb"></div>
+      </div>
+      <span class="audio-time" id="audioTime">0:00 / 0:00</span>
+      <button class="audio-mute-btn" id="audioMuteBtn" aria-label="كتم الصوت">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      </button>
+    </div>
     <div id="reciterStatus" style="font-size:0.75rem; color:var(--gold); text-align:center; margin-top:4px;"></div>
   </div>
 
@@ -129,8 +142,8 @@
   <p>«الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»</p>
 </footer>
 
-<script defer src="common.js?v=3"></script>
-<script defer src="quran.js?v=3"></script>
-<script defer src="quran-app.js?v=3"></script>
+<script defer src="common.js?v=4"></script>
+<script defer src="quran.js?v=4"></script>
+<script defer src="quran-app.js?v=4"></script>
 </body>
 </html>
