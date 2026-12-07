@@ -60,12 +60,17 @@
     return (t || "").replace(/^[\uFEFF•\s]+/, "").replace(/[\uFEFF]+/g, "");
   }
 
+  // رقم الآية بأرقام عربية مشرقية (٥ بدل 5) عشان يظهر داخل علامة ۝
+  function toArabicIndic(n) {
+    return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; });
+  }
+
   function shareAyahPage() {
     if (!currentSurah || !surahPages.length) return;
     var mushafPage = surahPages[currentPage];
     var pageAyahs = currentSurah.ayahs.filter(function (a) { return a.page === mushafPage; });
     var lines = pageAyahs.map(function (ayah) {
-      return cleanAyahText(ayah.text) + " ۝ " + ayah.numberInSurah;
+      return cleanAyahText(ayah.text) + " ۝" + toArabicIndic(ayah.numberInSurah);
     });
     var text = currentSurah.name + " — صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES +
       "\n\n" + lines.join("\n") +
@@ -246,7 +251,7 @@
     var html = "";
     pageAyahs.forEach(function (ayah) {
       html += '<span class="ayah-text">' + cleanAyahText(ayah.text) + '</span> ' +
-        '<span class="ayah-end">۝ ' + ayah.numberInSurah + '</span> ';
+        '<span class="ayah-end">۝' + toArabicIndic(ayah.numberInSurah) + '</span> ';
     });
     els.ayahPage.innerHTML = html;
 

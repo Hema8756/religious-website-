@@ -625,7 +625,7 @@ a.home-card { text-decoration: none; color: inherit; }
 .mushaf-surah-name { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: #6B5312; }
 .mushaf-surah-meta { font-size: 0.78rem; color: #77683F; margin-top: 2px; }
 .mushaf-basmala { text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.35rem; color: #2B2113; margin: 4px 0 12px; }
-.ayah-end { color: #8A6D1F; font-size: 0.95rem; white-space: nowrap; }
+.ayah-end { font-family: 'Amiri Quran', 'Amiri', serif; color: #8A6D1F; font-size: 1.15rem; white-space: nowrap; }
 .mushaf-page-footer { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(138, 109, 31, 0.35); margin-top: 14px; padding-top: 8px; font-size: 0.8rem; color: #77683F; }
 
 /* ---------- مشاركة واتساب ---------- */
