@@ -76,7 +76,7 @@ body.theme-sepia {
   --shadow-deep: 0 24px 60px -14px rgba(90, 70, 20, 0.25);
   --shadow-card: 0 10px 26px -10px rgba(90, 70, 20, 0.22);
 }
-body.theme-sepia .pattern-overlay { opacity: 0.08; }
+body.theme-sepia .pattern-overlay { opacity: 1; }
 body.theme-sepia .tab-btn.active { color: #2b2110; }
 body.theme-sepia .count-btn { color: #2b2110; }
 body.theme-sepia .play-surah-btn, body.theme-sepia .reload-audio-btn { color: #2b2110; }
@@ -178,12 +178,34 @@ main, .tasbih-layout, .tabs { animation: fadeUp 0.55s var(--ease) 0.08s both; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+/* ================================================================
+   خلفية الموقع — كلمات "الله" عائمة (نمط سماء النجوم)
+   From Uiverse.io by jaykdoe - https://uiverse.io/jaykdoe/tasty-dragon-12
+   MIT License, Copyright (c) jaykdoe
+   ملاحظة: نجوم العنصر الأصلي (نقاط بيضاء) استُبدلت بكلمة "الله"
+   بخط أميري وبلون ذهبي، والكلمات بتتولد من common.js.
+   ================================================================ */
 .pattern-overlay {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Crect x='16' y='16' width='40' height='40' fill='none' stroke='%23C9A227' stroke-width='1'/%3E%3Crect x='16' y='16' width='40' height='40' fill='none' stroke='%23C9A227' stroke-width='1' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='3' fill='none' stroke='%23C9A227' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: 72px 72px;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
 }
-body.light-theme .pattern-overlay { opacity: 0.08; }
+.pattern-overlay .bg-word {
+  position: absolute;
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  white-space: nowrap;
+  user-select: none;
+  opacity: 0.08;
+  will-change: transform, opacity;
+  animation: bg-word-rise linear infinite, bg-word-twinkle ease-in-out infinite alternate;
+}
+@keyframes bg-word-rise {
+  from { transform: translateY(12vh); }
+  to { transform: translateY(-115vh); }
+}
+@keyframes bg-word-twinkle {
+  from { opacity: 0.03; }
+  to { opacity: 0.15; }
+}
 
 /* ---------- أيقونات ---------- */
 .icon-svg { width: 1.1rem; height: 1.1rem; display: inline-block; vertical-align: middle; }

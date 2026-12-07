@@ -154,6 +154,29 @@
     });
   }
 
+  // خلفية الموقع: كلمات "الله" عائمة بدل نجوم العنصر الأصلي
+  // From Uiverse.io by jaykdoe - https://uiverse.io/jaykdoe/tasty-dragon-12
+  (function initBackgroundWords() {
+    var overlay = document.querySelector(".pattern-overlay");
+    if (!overlay || overlay.querySelector(".bg-word")) return;
+    var COUNT = 22;
+    for (var i = 0; i < COUNT; i++) {
+      var word = document.createElement("span");
+      word.className = "bg-word";
+      word.textContent = "الله";
+      word.setAttribute("aria-hidden", "true");
+      var size = 16 + Math.random() * 28; // 16–44px
+      var rise = 80 + Math.random() * 70; // 80–150s
+      var twinkle = 3 + Math.random() * 4; // 3–7s
+      word.style.left = (2 + Math.random() * 94).toFixed(1) + "%";
+      word.style.top = (Math.random() * 100).toFixed(1) + "%";
+      word.style.fontSize = size.toFixed(0) + "px";
+      word.style.animationDuration = rise.toFixed(0) + "s, " + twinkle.toFixed(1) + "s";
+      word.style.animationDelay = (-Math.random() * rise).toFixed(0) + "s, " + (-Math.random() * twinkle).toFixed(1) + "s";
+      overlay.appendChild(word);
+    }
+  })();
+
   // IndexedDB — تحديث الإصدار والمخازن
   var DB_NAME = "noor_al_iman_db";
   var DB_VERSION = 3;
