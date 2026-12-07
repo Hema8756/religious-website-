@@ -5,6 +5,8 @@
   var beadsTrack = document.getElementById("beadsTrack");
   var counterNumber = document.getElementById("counterNumber");
   var counterRound = document.getElementById("counterRound");
+  var counterRing = document.getElementById("counterRing");
+  var beadsRow = document.getElementById("tasbihBeadsRow");
   var ringFg = document.getElementById("ringFg");
   var dhikrCards = document.getElementById("dhikrCards");
   var currentDhikrText = document.getElementById("currentDhikrText");
@@ -13,18 +15,40 @@
   var tasbihRound = 1;
   var RING_LENGTH = 326.7;
 
+  // صف الخرز: 33 نقطة تضيء مع العدّ داخل الدورة
+  var beadDots = [];
+  if (beadsRow) {
+    for (var b = 0; b < 33; b++) {
+      var dot = document.createElement("span");
+      dot.className = "tasbih-bead-dot";
+      beadsRow.appendChild(dot);
+      beadDots.push(dot);
+    }
+  }
+
   function updateTasbihDisplay() {
     counterNumber.textContent = tasbihCount;
     counterRound.textContent = "الدورة: " + tasbihRound;
-    var offset = RING_LENGTH - ((tasbihCount % 33) / 33) * RING_LENGTH;
+    var inRound = tasbihCount % 33;
+    var offset = RING_LENGTH - (inRound / 33) * RING_LENGTH;
     ringFg.style.strokeDasharray = RING_LENGTH;
-    ringFg.style.strokeDashoffset = tasbihCount > 0 && tasbihCount % 33 === 0 ? 0 : offset;
+    ringFg.style.strokeDashoffset = tasbihCount > 0 && inRound === 0 ? 0 : offset;
+    var lit = tasbihCount > 0 && inRound === 0 ? 33 : inRound;
+    for (var i = 0; i < beadDots.length; i++) {
+      if (i < lit) beadDots[i].classList.add("on");
+      else beadDots[i].classList.remove("on");
+    }
   }
 
   function incrementTasbih() {
     tasbihCount++;
     if (tasbihCount % 33 === 0) tasbihRound++;
     if (navigator.vibrate) navigator.vibrate(12);
+    if (counterRing) {
+      counterRing.classList.remove("pulse");
+      void counterRing.offsetWidth;
+      counterRing.classList.add("pulse");
+    }
     updateTasbihDisplay();
   }
 

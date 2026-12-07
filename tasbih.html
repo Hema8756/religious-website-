@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -49,14 +49,21 @@
 <div class="tasbih-layout">
   <div class="tasbih-right">
     <p class="current-dhikr" id="currentDhikrText">سُبْحَانَ اللَّهِ</p>
-    <div class="counter-ring">
+    <div class="counter-ring" id="counterRing">
       <svg viewBox="0 0 120 120" class="ring-svg">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E9CB6E"/>
+            <stop offset="100%" stop-color="#C9A227"/>
+          </linearGradient>
+        </defs>
         <circle cx="60" cy="60" r="52" class="ring-bg"/>
-        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+        <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg" stroke="url(#ringGrad)"/>
       </svg>
       <div class="counter-number" id="counterNumber">0</div>
     </div>
     <p class="counter-round" id="counterRound">الدورة: 1</p>
+    <div class="tasbih-beads-row" id="tasbihBeadsRow" aria-hidden="true"></div>
     <div class="counter-actions">
       <button id="counterMinus" title="إنقاص"><span class="btn-content">−</span></button>
       <button id="counterReset" title="إعادة ضبط"><span class="btn-content">↺</span></button>
@@ -88,7 +95,7 @@
   <p>«الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»</p>
 </footer>
 
-<script defer src="common.js?v=4"></script>
-<script defer src="tasbih.js?v=4"></script>
+<script defer src="common.js?v=7"></script>
+<script defer src="tasbih.js?v=7"></script>
 </body>
 </html>

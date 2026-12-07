@@ -60,6 +60,73 @@
   }
   initTheme();
 
+  // ---------- لون التمييز: ذهبي / زمردي / فيروزي / وردي / أزرق / بنفسجي ----------
+  var ACCENTS = [
+    { id: "gold",    name: "ذهبي",   main: "#C9A227", bright: "#E9CB6E" },
+    { id: "emerald", name: "زمردي",  main: "#2FA97C", bright: "#5ED3A5" },
+    { id: "teal",    name: "فيروزي", main: "#2AA5A0", bright: "#6ED3CE" },
+    { id: "rose",    name: "وردي",   main: "#C25E7E", bright: "#E89AAF" },
+    { id: "blue",    name: "أزرق",   main: "#4A7FD6", bright: "#7FA8E8" },
+    { id: "violet",  name: "بنفسجي", main: "#8A63D2", bright: "#B18FE8" }
+  ];
+  var DROP_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>';
+
+  function applyAccent(id) {
+    var known = false;
+    for (var i = 0; i < ACCENTS.length; i++) {
+      if (ACCENTS[i].id === id) { known = true; break; }
+    }
+    if (!known) id = "gold";
+    document.body.setAttribute("data-accent", id);
+    try { localStorage.setItem("site_accent", id); } catch (e) {}
+    var panel = document.getElementById("accentPanel");
+    if (panel) {
+      var dots = panel.querySelectorAll(".accent-dot");
+      for (var j = 0; j < dots.length; j++) {
+        if (dots[j].dataset.accent === id) dots[j].classList.add("active");
+        else dots[j].classList.remove("active");
+      }
+    }
+  }
+
+  function initAccentPicker() {
+    var tools = document.querySelector(".top-bar-tools");
+    if (!tools || !themeToggleBtn) return;
+    var group = document.createElement("div");
+    group.className = "top-bar-group";
+    tools.insertBefore(group, themeToggleBtn);
+    group.appendChild(themeToggleBtn);
+    var picker = document.createElement("div");
+    picker.className = "accent-picker";
+    var dotsHtml = "";
+    for (var i = 0; i < ACCENTS.length; i++) {
+      dotsHtml += '<button type="button" class="accent-dot" data-accent="' + ACCENTS[i].id +
+        '" title="' + ACCENTS[i].name + '" aria-label="لون ' + ACCENTS[i].name + '"' +
+        ' style="background: linear-gradient(135deg, ' + ACCENTS[i].bright + ', ' + ACCENTS[i].main + ')"></button>';
+    }
+    picker.innerHTML = '<button type="button" class="accent-btn" id="accentToggleBtn" title="لون التمييز" aria-label="لون التمييز">' +
+      '<span class="btn-content">' + DROP_ICON + '</span></button>' +
+      '<div class="accent-panel" id="accentPanel">' + dotsHtml + '</div>';
+    group.appendChild(picker);
+    var toggleBtn = document.getElementById("accentToggleBtn");
+    var panel = document.getElementById("accentPanel");
+    toggleBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      panel.classList.toggle("open");
+    });
+    panel.addEventListener("click", function (e) {
+      var dot = e.target.closest ? e.target.closest(".accent-dot") : null;
+      if (dot) { applyAccent(dot.dataset.accent); panel.classList.remove("open"); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest || !e.target.closest(".accent-picker")) panel.classList.remove("open");
+    });
+    var saved = null;
+    try { saved = localStorage.getItem("site_accent"); } catch (err) {}
+    applyAccent(saved || "gold");
+  }
+  initAccentPicker();
+
   var developerBtn = document.getElementById("developerBtn") || document.getElementById("developerCard");
   var devModalOverlay = document.getElementById("devModalOverlay");
   var closeDevModal = document.getElementById("closeDevModal");
