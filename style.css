@@ -540,3 +540,6 @@ body.light-theme .custom-dhikr-add { color: #221a06; }
   * {
     -webkit-tap-highlight-color: transparent;
   }
+/* بطاقات الرئيسية روابط: بلا خط سفلي، وحلقة تركيز للوحة المفاتيح */
+a.home-card { text-decoration: none; color: inherit; }
+.home-card:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }

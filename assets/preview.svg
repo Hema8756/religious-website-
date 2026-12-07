@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F0E12"/>
+      <stop offset="1" stop-color="#07070A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7A5C1E"/>
+      <stop offset="0.5" stop-color="#E9CB6E"/>
+      <stop offset="1" stop-color="#7A5C1E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="10" y="10" width="1180" height="610" fill="none" stroke="#C9A227" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M660 60a55 55 0 1 0 0 110 44 44 0 1 1 0-110z" fill="#E9CB6E" opacity="0.95" transform="translate(-60 0)"/>
+  <path d="M665 55l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#C9A227"/>
+  <text x="600" y="330" text-anchor="middle" font-family="Amiri, 'Traditional Arabic', serif" font-size="110" font-weight="bold" fill="#F3E3AE">نُورُ الْإِيمَانِ</text>
+  <text x="600" y="410" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="34" fill="#F1E9D8">الأذكار والقرآن الكريم — اذكر الله يذكرك</text>
+  <text x="600" y="480" text-anchor="middle" font-family="Amiri, 'Traditional Arabic', serif" font-size="30" fill="#C9A227">﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾</text>
+  <text x="600" y="540" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="24" fill="#9C9488">أذكار • قرآن كريم • تفسير • أحاديث • مسبحة إلكترونية</text>
+</svg>
