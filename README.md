@@ -3,10 +3,6 @@
 ## 🌙 About Noor Al-Iman
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/USERNAME/REPO/main/assets/preview.gif" alt="Noor Al-Iman Preview" width="700"/>
-</p>
-
-<p align="center">
   <strong>📖 نُورُ الْإِيمَانِ</strong><br/>
   <em>منصة إسلامية تجمع بين الأذكار والقرآن الكريم والمسبحة الإلكترونية في تجربة عصرية وسريعة.</em>
 </p>
@@ -29,6 +25,14 @@
 - 🌗 الوضع الليلي والفاتح.
 - ⚡ سرعة عالية وتجربة استخدام سلسة.
 - 📱 متوافق مع جميع الأجهزة.
+
+---
+
+## 📱 تابعنا على إنستجرام
+
+<p align="center">
+  📸 <a href="https://www.instagram.com/x9_sung_7x/">x9_sung_7x على إنستجرام</a> — آيات وأذكار تذكّرك بالله كل يوم.
+</p>
 
 ---
 
