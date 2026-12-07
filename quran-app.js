@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var AYAHS_PER_PAGE = 10;
+  var TOTAL_MUSHAF_PAGES = 604;
   var MP3QURAN_API = "https://mp3quran.net/api/v3/reciters?language=ar";
   var LAST_SURAH_KEY = "noor_last_surah";
   var SITE_URL = "https://hema8756.github.io/religious-website-/";
@@ -10,6 +10,7 @@
   var filteredReciters = [];
   var surahs = null;
   var currentSurah = null;
+  var surahPages = [];
   var currentPage = 0;
   var totalPages = 0;
 
@@ -24,10 +25,18 @@
   }
 
   function saveLastSurah() {
-    if (!currentSurah) return;
+    if (!currentSurah || !surahPages.length) return;
     try {
-      localStorage.setItem(LAST_SURAH_KEY, JSON.stringify({ number: currentSurah.number, page: currentPage }));
+      localStorage.setItem(LAST_SURAH_KEY, JSON.stringify({ number: currentSurah.number, page: surahPages[currentPage] }));
     } catch (e) {}
+  }
+
+  function surahPageList(surah) {
+    var pages = [];
+    surah.ayahs.forEach(function (a) {
+      if (pages.indexOf(a.page) === -1) pages.push(a.page);
+    });
+    return pages;
   }
 
   function showResumeBanner() {
@@ -35,10 +44,10 @@
     var saved = getLastSurah();
     if (!banner || !saved || !surahs || !surahs[saved.number - 1]) { if (banner) banner.style.display = "none"; return; }
     var s = surahs[saved.number - 1];
-    var total = Math.max(1, Math.ceil(s.ayahs.length / AYAHS_PER_PAGE));
-    var page = Math.min(saved.page, total - 1);
+    var pages = surahPageList(s);
+    var page = pages.indexOf(saved.page) !== -1 ? saved.page : pages[0];
     document.getElementById("resumeSurahText").textContent =
-      "كنت في سورة " + s.name + " — صفحة " + (page + 1) + " من " + total;
+      "كنت في " + s.name + " — صفحة " + page + " من " + TOTAL_MUSHAF_PAGES;
     banner.style.display = "";
     document.getElementById("resumeSurahBtn").onclick = function () {
       banner.style.display = "none";
@@ -47,16 +56,18 @@
     };
   }
 
+  function cleanAyahText(t) {
+    return (t || "").replace(/^[\uFEFF•\s]+/, "").replace(/[\uFEFF]+/g, "");
+  }
+
   function shareAyahPage() {
-    if (!currentSurah) return;
-    var start = currentPage * AYAHS_PER_PAGE;
-    var end = Math.min(start + AYAHS_PER_PAGE, currentSurah.ayahs.length);
-    var lines = [];
-    for (var i = start; i < end; i++) {
-      var ayah = currentSurah.ayahs[i];
-      lines.push(ayah.text + " ﴿" + ayah.numberInSurah + "﴾");
-    }
-    var text = "سورة " + currentSurah.name + " — الآيات " + (start + 1) + " إلى " + end +
+    if (!currentSurah || !surahPages.length) return;
+    var mushafPage = surahPages[currentPage];
+    var pageAyahs = currentSurah.ayahs.filter(function (a) { return a.page === mushafPage; });
+    var lines = pageAyahs.map(function (ayah) {
+      return cleanAyahText(ayah.text) + " ۝ " + ayah.numberInSurah;
+    });
+    var text = currentSurah.name + " — صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES +
       "\n\n" + lines.join("\n") +
       "\n\n— من موقع نُورُ الْإِيمَانِ\n" + SITE_URL + "quran.html";
     window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
@@ -209,9 +220,13 @@
 
   function openSurah(number, startPage) {
     currentSurah = surahs[number - 1];
-    currentPage = (typeof startPage === "number" && startPage >= 0) ? startPage : 0;
-    totalPages = Math.max(1, Math.ceil(currentSurah.ayahs.length / AYAHS_PER_PAGE));
-    if (currentPage >= totalPages) currentPage = totalPages - 1;
+    surahPages = surahPageList(currentSurah);
+    totalPages = surahPages.length;
+    currentPage = 0;
+    if (typeof startPage === "number") {
+      var idx = surahPages.indexOf(startPage);
+      if (idx !== -1) currentPage = idx;
+    }
 
     els.surahCurrentName.textContent = currentSurah.name;
     els.surahCurrentInfo.textContent = (currentSurah.revelationType === "Meccan" ? "مكية" : "مدنية") + " — " + currentSurah.ayahs.length + " آية";
@@ -226,15 +241,35 @@
   }
 
   function renderAyahPage() {
-    var start = currentPage * AYAHS_PER_PAGE;
-    var end = Math.min(start + AYAHS_PER_PAGE, currentSurah.ayahs.length);
+    var mushafPage = surahPages[currentPage];
+    var pageAyahs = currentSurah.ayahs.filter(function (a) { return a.page === mushafPage; });
     var html = "";
-    for (var i = start; i < end; i++) {
-      var ayah = currentSurah.ayahs[i];
-      html += ayah.text + ' <span class="ayah-num-tag">﴿' + ayah.numberInSurah + '﴾</span> ';
-    }
+    pageAyahs.forEach(function (ayah) {
+      html += '<span class="ayah-text">' + cleanAyahText(ayah.text) + '</span> ' +
+        '<span class="ayah-end">۝ ' + ayah.numberInSurah + '</span> ';
+    });
     els.ayahPage.innerHTML = html;
-    els.ayahPageInfo.textContent = (currentPage + 1) + " / " + totalPages;
+
+    var startsSurah = pageAyahs.length > 0 && pageAyahs[0].numberInSurah === 1;
+    var header = document.getElementById("mushafSurahHeader");
+    if (header) {
+      header.style.display = startsSurah ? "" : "none";
+      if (startsSurah) {
+        document.getElementById("mushafSurahName").textContent = currentSurah.name;
+        document.getElementById("mushafSurahMeta").textContent =
+          (currentSurah.revelationType === "Meccan" ? "مكية" : "مدنية") + " • " + currentSurah.ayahs.length + " آية";
+      }
+    }
+    var basmala = document.getElementById("mushafBasmala");
+    if (basmala) {
+      basmala.style.display = (currentPage === 0 && currentSurah.number !== 1 && currentSurah.number !== 9) ? "" : "none";
+    }
+    var juzEl = document.getElementById("mushafJuzLabel");
+    var pageEl = document.getElementById("mushafPageLabel");
+    if (juzEl && pageAyahs.length) juzEl.textContent = "الجزء " + pageAyahs[0].juz;
+    if (pageEl) pageEl.textContent = "صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES;
+
+    els.ayahPageInfo.textContent = "صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES;
     els.ayahPrevBtn.disabled = currentPage <= 0;
     els.ayahNextBtn.disabled = currentPage >= totalPages - 1;
     saveLastSurah();

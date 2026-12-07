@@ -20,7 +20,7 @@
 <title>القرآن الكريم — نُورُ الْإِيمَانِ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
@@ -87,7 +87,20 @@
       <h2 id="surahTitle" class="surah-title"></h2>
     </div>
 
-    <div id="ayahPage" class="ayah-page">جارٍ تحميل الآيات...</div>
+    <div class="mushaf-page">
+      <div class="mushaf-surah-header" id="mushafSurahHeader" style="display:none;">
+        <div class="mushaf-surah-name" id="mushafSurahName"></div>
+        <div class="mushaf-surah-meta" id="mushafSurahMeta"></div>
+      </div>
+      <div class="mushaf-basmala" id="mushafBasmala" style="display:none;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <div id="ayahPage" class="ayah-page">جارٍ تحميل الآيات...</div>
+
+      <div class="mushaf-page-footer">
+        <span id="mushafJuzLabel"></span>
+        <span id="mushafPageLabel"></span>
+      </div>
+    </div>
 
     <div class="ayah-pager">
       <button class="pager-btn" id="ayahPrevBtn"><span class="btn-content">‹ السابق</span></button>

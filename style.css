@@ -596,6 +596,38 @@ body.light-theme .custom-dhikr-add { color: #221a06; }
 a.home-card { text-decoration: none; color: inherit; }
 .home-card:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 
+/* ---------- عرض المصحف ---------- */
+.mushaf-page {
+  background: linear-gradient(160deg, #FBF5DF 0%, #F6EDCB 100%);
+  color: #2B2113;
+  border: 3px double #B08A2E;
+  outline: 1px solid rgba(176, 138, 46, 0.5);
+  outline-offset: 5px;
+  border-radius: 8px;
+  padding: 20px 18px 12px;
+  box-shadow: var(--shadow-card);
+}
+.mushaf-page .ayah-page {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-size: 1.45rem;
+  line-height: 2.5;
+  color: #2B2113;
+  text-align: justify;
+}
+.mushaf-surah-header {
+  text-align: center;
+  border: 2px solid #B08A2E;
+  border-radius: 10px;
+  padding: 10px 8px;
+  margin-bottom: 14px;
+  background: rgba(176, 138, 46, 0.08);
+}
+.mushaf-surah-name { font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.5rem; font-weight: 700; color: #6B5312; }
+.mushaf-surah-meta { font-size: 0.78rem; color: #77683F; margin-top: 2px; }
+.mushaf-basmala { text-align: center; font-family: 'Amiri Quran', 'Amiri', serif; font-size: 1.35rem; color: #2B2113; margin: 4px 0 12px; }
+.ayah-end { color: #8A6D1F; font-size: 0.95rem; white-space: nowrap; }
+.mushaf-page-footer { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(138, 109, 31, 0.35); margin-top: 14px; padding-top: 8px; font-size: 0.8rem; color: #77683F; }
+
 /* ---------- مشاركة واتساب ---------- */
 .share-btn {
   display: inline-flex; align-items: center; gap: 6px;
