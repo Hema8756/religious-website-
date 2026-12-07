@@ -78,7 +78,7 @@
           recitersList = cached;
           filteredReciters = cached;
           populateReciters();
-          els.reciterStatus.textContent = "تم تحميل القراء (من التخزين المحلي)";
+          els.reciterStatus.textContent = "";
         }
         loadFromAPI();
       }).catch(function() {
@@ -112,7 +112,7 @@
 
           filteredReciters = recitersList;
           populateReciters();
-          els.reciterStatus.textContent = "تم تحديث " + recitersList.length + " قارئ عبر MP3Quran";
+          els.reciterStatus.textContent = "";
 
           if (window.NoorDB) {
             window.NoorDB.set("reciters", "all", recitersList).catch(function(){});
