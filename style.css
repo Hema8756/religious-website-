@@ -296,7 +296,7 @@ body.light-theme .pattern-overlay { opacity: 0.08; }
   background: radial-gradient(circle at 50% 0%, rgba(201, 162, 39, 0.14), transparent 65%);
   opacity: 0; transition: opacity 0.35s var(--ease);
 }
-.home-card:hover { border-color: var(--border-gold-bright); box-shadow: var(--glow-gold); transform: translateY(-3px); }
+.home-card:hover { border-color: var(--border-gold-bright); box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.35), -6px -6px 12px rgba(255, 255, 255, 0.12), inset 2px 2px 4px rgba(255, 255, 255, 0.18), inset -2px -2px 4px rgba(0, 0, 0, 0.45), var(--glow-gold); transform: translateY(-3px); }
 .home-card:hover::before { opacity: 1; }
 .home-card:active { transform: translateY(0) scale(0.98); }
 
@@ -311,6 +311,39 @@ body.light-theme .pattern-overlay { opacity: 0.08; }
 .home-card:hover .home-card-icon { transform: scale(1.1) rotate(-4deg); }
 .home-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.08rem; color: var(--ink); }
 .home-card-desc { font-size: 0.76rem; color: var(--ink-faint); line-height: 1.5; }
+
+/* ================================================================
+   عرض البطاقات — تصميم Uiverse.io (لمعان زجاجي متحرك)
+   From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/wise-moose-23
+   MIT License, Copyright (c) chase2k25 (chandu.exe)
+   ملاحظة: لمعة العنصر الأصلي كانت على ::before، لكن ::before مستخدمة
+   في الكارت الحالي للتوهج الذهبي عند التحويم، فاللمعة هنا على ::after،
+   والظلال البيضاء خُففت لتناسب الثيم الداكن للموقع.
+   ================================================================ */
+.home-card {
+  background: linear-gradient(135deg, rgba(224, 224, 224, 0), rgba(192, 192, 192, 0));
+  border-radius: 30px;
+  box-shadow:
+    6px 6px 12px rgba(0, 0, 0, 0.35),
+    -6px -6px 12px rgba(255, 255, 255, 0.12),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.18),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.45);
+}
+.home-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  background-size: 200% 200%;
+  animation: home-card-shine 2s infinite ease-in-out;
+  border-radius: 30px;
+  pointer-events: none;
+}
+@keyframes home-card-shine {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 
 /* ================================================================
    بطاقات عامة / أقسام
