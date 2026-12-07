@@ -729,6 +729,18 @@ body.light-theme .custom-dhikr-add { color: #221a06; }
   .zikr-single-wrap { height: 400px; }
 }
 
+/* ---------- وضع الكمبيوتر: استغلال عرض الشاشة ---------- */
+@media (min-width: 900px) {
+  main { max-width: 1080px; padding: 0 28px 48px; }
+  .page-nav { max-width: 1080px; padding: 4px 28px 0; }
+  .tabs { max-width: 1080px; padding: 6px 28px 14px; }
+  .home-grid { max-width: 1080px; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 4px 28px 24px; }
+  .site-header { padding: 44px 20px 30px; }
+}
+@media (min-width: 1200px) {
+  .home-grid { grid-template-columns: repeat(5, 1fr); }
+}
+
 .empty-state { text-align: center; color: var(--ink-muted); padding: 30px 10px; }
   * {
     -webkit-tap-highlight-color: transparent;
