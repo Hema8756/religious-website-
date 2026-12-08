@@ -185,20 +185,18 @@
     document.body.appendChild(nav);
   })();
 
-  // خلفية الموقع: كلمات "الله" و"سبحان الله" عائمة بدل نجوم العنصر الأصلي
+  // خلفية الموقع: كلمة "الله" عائمة بكثافة عالية بدل نجوم العنصر الأصلي
   // From Uiverse.io by jaykdoe - https://uiverse.io/jaykdoe/tasty-dragon-12
   (function initBackgroundWords() {
     var overlay = document.querySelector(".pattern-overlay");
     if (!overlay || overlay.querySelector(".bg-word")) return;
-    var WORDS = ["الله", "سبحان الله"];
-    var COUNT = 45;
+    var COUNT = 70;
     for (var i = 0; i < COUNT; i++) {
       var word = document.createElement("span");
       word.className = "bg-word";
-      var text = WORDS[Math.floor(Math.random() * WORDS.length)];
-      word.textContent = text;
+      word.textContent = "الله";
       word.setAttribute("aria-hidden", "true");
-      var size = text === "سبحان الله" ? 14 + Math.random() * 18 : 16 + Math.random() * 28; // 14–32px لسبحان الله، 16–44px لله
+      var size = 16 + Math.random() * 28; // 16–44px
       var rise = 80 + Math.random() * 70; // 80–150s
       var twinkle = 3 + Math.random() * 4; // 3–7s
       word.style.left = (2 + Math.random() * 94).toFixed(1) + "%";
