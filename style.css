@@ -220,7 +220,7 @@ main, .tasbih-layout, .tabs { animation: fadeUp 0.55s var(--ease) 0.08s both; }
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
 }
 
-.icon-btn, .theme-btn, .home-btn, .back-btn, .accent-btn {
+.icon-btn, .theme-btn, .menu-btn, .home-btn, .back-btn, .accent-btn {
   display: inline-flex; align-items: center; gap: 7px;
   background: var(--panel);
   border: 1px solid var(--border-gold);
@@ -234,7 +234,7 @@ main, .tasbih-layout, .tabs { animation: fadeUp 0.55s var(--ease) 0.08s both; }
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow-card);
 }
-.theme-btn { padding: 9px 11px; }
+.theme-btn, .menu-btn { padding: 9px 11px; }
 .accent-btn { padding: 9px 11px; }
 .top-bar-group { display: flex; gap: 8px; align-items: center; }
 .accent-picker { position: relative; }
@@ -250,12 +250,12 @@ main, .tasbih-layout, .tabs { animation: fadeUp 0.55s var(--ease) 0.08s both; }
   border: 2px solid transparent; padding: 0;
 }
 .accent-dot.active { border-color: var(--ink); box-shadow: 0 0 0 2px var(--border-gold-bright); }
-.icon-btn:hover, .theme-btn:hover, .home-btn:hover, .back-btn:hover, .accent-btn:hover {
+.icon-btn:hover, .theme-btn:hover, .menu-btn:hover, .home-btn:hover, .back-btn:hover, .accent-btn:hover {
   border-color: var(--border-gold-bright);
   box-shadow: var(--glow-gold);
   transform: translateY(-1px);
 }
-.icon-btn .btn-content, .theme-btn .btn-content, .home-btn .btn-content, .back-btn .btn-content {
+.icon-btn .btn-content, .theme-btn .btn-content, .menu-btn .btn-content, .home-btn .btn-content, .back-btn .btn-content {
   display: inline-flex; align-items: center; gap: 7px;
 }
 
@@ -1024,3 +1024,50 @@ body { padding-bottom: 88px; }
   font-size: 0.88rem; font-weight: 700; color: var(--gold-bright); text-decoration: none;
 }
 .section-more-link:hover { text-decoration: underline; }
+
+/* ================================================================
+   القائمة الجانبية — تطلع من الجنب بزر الهامبرغر (☰)
+   ================================================================ */
+.drawer-overlay {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease);
+}
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+.side-drawer {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 70;
+  width: min(320px, 85vw);
+  background: var(--panel-solid);
+  border-inline-end: 1px solid var(--border-gold-bright);
+  box-shadow: var(--shadow-deep);
+  transform: translateX(-105%); transition: transform 0.35s var(--ease);
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+.side-drawer.open { transform: translateX(0); }
+body.drawer-open { overflow: hidden; }
+.drawer-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 18px 12px;
+  border-bottom: 1px solid var(--border-gold);
+}
+.drawer-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--gold-bright); }
+.drawer-close {
+  background: var(--panel); border: 1px solid var(--border-gold); color: var(--gold-bright);
+  border-radius: 50%; width: 36px; height: 36px; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.drawer-close:hover { border-color: var(--border-gold-bright); box-shadow: var(--glow-gold); }
+.drawer-links { display: flex; flex-direction: column; padding: 10px 12px 20px; gap: 4px; }
+.drawer-link {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 10px; border-radius: var(--radius-md);
+  color: var(--ink); text-decoration: none; text-align: start;
+  background: none; border: none; font-family: var(--font-body); font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; width: 100%;
+}
+.drawer-link:hover { background: rgba(201, 162, 39, 0.1); }
+.drawer-link-icon { color: var(--gold-bright); flex-shrink: 0; display: flex; }
+.drawer-link-icon .icon-svg { width: 1.35rem; height: 1.35rem; }
+.drawer-link-text { display: flex; flex-direction: column; gap: 1px; align-items: flex-start; }
+.drawer-link-desc { font-size: 0.72rem; font-weight: 400; color: var(--ink-faint); }

@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -34,7 +34,11 @@
         <svg class="icon-svg theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
       </span>
     </button>
-    <span></span>
+    <button id="menuBtn" class="menu-btn" title="القائمة" aria-label="فتح القائمة">
+      <span class="btn-content">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      </span>
+    </button>
   </div>
   <div class="arch">
     <div class="arch-inner">
@@ -81,83 +85,7 @@
     <a class="section-more-link" href="zikr.html?cat=morning">عرض كل أذكار الصباح ←</a>
   </section>
 
-  <h2 class="home-section-title home-sections-title">أقسام الموقع</h2>
-  <div class="home-grid">
-
-    <a class="home-card" href="zikr.html?cat=afterPrayer">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="19" cy="13" r="1.6"/><circle cx="16" cy="18" r="1.6"/><circle cx="10" cy="20" r="1.6"/><circle cx="5" cy="17" r="1.6"/><circle cx="4" cy="11" r="1.6"/><circle cx="7" cy="6.5" r="1.6"/></svg></span>
-      <span class="home-card-title">بعد الصلاة</span>
-      <span class="home-card-desc">أذكار تُقال عقب كل صلاة</span>
-    </a>
-
-    <a class="home-card" href="zikr.html?cat=morning">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="4"/><path d="M12 6v2M5.6 10.6l1.4 1.4M18.4 10.6L17 12M3 18h18M6 21h12"/></svg></span>
-      <span class="home-card-title">الصباح</span>
-      <span class="home-card-desc">من الفجر إلى الشروق</span>
-    </a>
-
-    <a class="home-card" href="zikr.html?cat=evening">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><path d="M18 3l.7 1.8 1.8.7-1.8.7L18 8l-.7-1.8-1.8-.7 1.8-.7L18 3z"></path></svg></span>
-      <span class="home-card-title">المساء</span>
-      <span class="home-card-desc">من العصر إلى الغروب</span>
-    </a>
-
-    <a class="home-card" href="zikr.html?cat=sleep">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"></path><path d="M2 17h20"></path><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"></path></svg></span>
-      <span class="home-card-title">النوم</span>
-      <span class="home-card-desc">أذكار تُقال عند النوم</span>
-    </a>
-
-    <a class="home-card" href="zikr.html?cat=misc">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"></path></svg></span>
-      <span class="home-card-title">متنوعة</span>
-      <span class="home-card-desc">أدعية لمواقف مختلفة</span>
-    </a>
-
-    <a class="home-card" href="zikr.html?cat=daily">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"></path></svg></span>
-      <span class="home-card-title">الحياة اليومية</span>
-      <span class="home-card-desc">أذكار من حصن المسلم</span>
-    </a>
-
-    <a class="home-card" href="quran.html">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"></path><path d="M12 6.5v13"></path></svg></span>
-      <span class="home-card-title">القرآن الكريم</span>
-      <span class="home-card-desc">قراءة وتلاوة صوتية</span>
-    </a>
-
-    <a class="home-card" href="tafsir.html">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="M14.8 14.8L20 20M8 10.5h5M10.5 8v5"></path></svg></span>
-      <span class="home-card-title">تفسير القرآن الكريم</span>
-      <span class="home-card-desc">تفسير صوتي من عشرات المفسرين</span>
-    </a>
-
-    <a class="home-card" href="hadith.html">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8"></path><path d="M8 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"></path><path d="M12 8h5M12 12h5M12 16h3"></path></svg></span>
-      <span class="home-card-title">الأحاديث النبوية</span>
-      <span class="home-card-desc">موسوعة الدرر السنية</span>
-    </a>
-
-    <a class="home-card" href="tasbih.html">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 4.6"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>
-      <span class="home-card-title">المسبحة</span>
-      <span class="home-card-desc">مسبحة إلكترونية للأذكار</span>
-    </a>
-
-    <a class="home-card" href="ramadan.html">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><path d="M18 3l.7 1.8 1.8.7-1.8.7L18 8l-.7-1.8-1.8-.7 1.8-.7L18 3z"></path></svg></span>
-      <span class="home-card-title">رمضان والعيدان</span>
-      <span class="home-card-desc">أدعية رمضان وتكبيرات العيدين</span>
-    </a>
-
-    <div class="home-card full" id="developerCard" tabindex="0" role="button" aria-label="عن المطور">
-      <span class="home-card-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>
-      <span class="home-card-title">عن المطور</span>
-      <span class="home-card-desc">تواصل مع مطوّر التطبيق</span>
-    </div>
-
-  </div>
-</main>
+  </main>
 
 <!-- الشاشة المنبثقة الخاصة بالمطور -->
 <div class="modal-overlay" id="devModalOverlay">
@@ -193,23 +121,36 @@
   </div>
 </div>
 
+<!-- القائمة الجانبية: الأقسام + المطور -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<nav class="side-drawer" id="sideDrawer" aria-label="أقسام الموقع">
+  <div class="drawer-head">
+    <span class="drawer-title">أقسام الموقع</span>
+    <button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="إغلاق القائمة">
+      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+    </button>
+  </div>
+  <div class="drawer-links">
+    <a class="drawer-link" href="zikr.html?cat=afterPrayer"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="8" r="1.6"/><circle cx="19" cy="13" r="1.6"/><circle cx="16" cy="18" r="1.6"/><circle cx="10" cy="20" r="1.6"/><circle cx="5" cy="17" r="1.6"/><circle cx="4" cy="11" r="1.6"/><circle cx="7" cy="6.5" r="1.6"/></svg></span><span class="drawer-link-text"><span>بعد الصلاة</span><span class="drawer-link-desc">أذكار تُقال عقب كل صلاة</span></span></a>
+    <a class="drawer-link" href="zikr.html?cat=morning"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="4"/><path d="M12 6v2M5.6 10.6l1.4 1.4M18.4 10.6L17 12M3 18h18M6 21h12"/></svg></span><span class="drawer-link-text"><span>الصباح</span><span class="drawer-link-desc">من الفجر إلى الشروق</span></span></a>
+    <a class="drawer-link" href="zikr.html?cat=evening"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><path d="M18 3l.7 1.8 1.8.7-1.8.7L18 8l-.7-1.8-1.8-.7 1.8-.7L18 3z"></path></svg></span><span class="drawer-link-text"><span>المساء</span><span class="drawer-link-desc">من العصر إلى الغروب</span></span></a>
+    <a class="drawer-link" href="zikr.html?cat=sleep"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"></path><path d="M2 17h20"></path><path d="M6 10V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4"></path></svg></span><span class="drawer-link-text"><span>النوم</span><span class="drawer-link-desc">أذكار تُقال عند النوم</span></span></a>
+    <a class="drawer-link" href="zikr.html?cat=misc"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"></path><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"></path></svg></span><span class="drawer-link-text"><span>متنوعة</span><span class="drawer-link-desc">أدعية لمواقف مختلفة</span></span></a>
+    <a class="drawer-link" href="zikr.html?cat=daily"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M9 16l2 2 4-4"></path></svg></span><span class="drawer-link-text"><span>الحياة اليومية</span><span class="drawer-link-desc">أذكار من حصن المسلم</span></span></a>
+    <a class="drawer-link" href="quran.html"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"></path><path d="M12 6.5v13"></path></svg></span><span class="drawer-link-text"><span>القرآن الكريم</span><span class="drawer-link-desc">قراءة وتلاوة صوتية</span></span></a>
+    <a class="drawer-link" href="tafsir.html"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="5.5"></circle><path d="M14.8 14.8L20 20M8 10.5h5M10.5 8v5"></path></svg></span><span class="drawer-link-text"><span>تفسير القرآن الكريم</span><span class="drawer-link-desc">تفسير صوتي من عشرات المفسرين</span></span></a>
+    <a class="drawer-link" href="hadith.html"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8"></path><path d="M8 3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2"></path><path d="M12 8h5M12 12h5M12 16h3"></path></svg></span><span class="drawer-link-text"><span>الأحاديث النبوية</span><span class="drawer-link-desc">موسوعة الدرر السنية</span></span></a>
+    <a class="drawer-link" href="tasbih.html"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 4.6"></circle><circle cx="12" cy="12" r="3"></circle></svg></span><span class="drawer-link-text"><span>المسبحة</span><span class="drawer-link-desc">مسبحة إلكترونية للأذكار</span></span></a>
+    <a class="drawer-link" href="ramadan.html"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><path d="M18 3l.7 1.8 1.8.7-1.8.7L18 8l-.7-1.8-1.8-.7 1.8-.7L18 3z"></path></svg></span><span class="drawer-link-text"><span>رمضان والعيدان</span><span class="drawer-link-desc">أدعية رمضان وتكبيرات العيدين</span></span></a>
+    <button class="drawer-link" id="developerBtn" type="button"><span class="drawer-link-icon"><svg class="icon-svg lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span><span class="drawer-link-text"><span>عن المطور</span><span class="drawer-link-desc">تواصل مع مطوّر التطبيق</span></span></button>
+  </div>
+</nav>
 <footer class="site-footer">
   <p>«الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»</p>
 </footer>
 
 <script defer src="common.js?v=12"></script>
 <script defer src="zikr-data.js?v=8"></script>
-<script defer src="home.js?v=1"></script>
-<script>
-  var devCard = document.getElementById("developerCard");
-  if (devCard) {
-    devCard.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        devCard.click();
-      }
-    });
-  }
-</script>
+<script defer src="home.js?v=2"></script>
 </body>
 </html>

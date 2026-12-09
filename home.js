@@ -247,9 +247,42 @@
       });
   }
 
+  // ---------- القائمة الجانبية (الأقسام + المطور) ----------
+  function initDrawer() {
+    var menuBtn = $("menuBtn");
+    var drawer = $("sideDrawer");
+    var overlay = $("drawerOverlay");
+    var closeBtn = $("drawerCloseBtn");
+    var devBtn = $("developerBtn");
+    if (!menuBtn || !drawer || !overlay) return;
+    function openDrawer() {
+      drawer.classList.add("open");
+      overlay.classList.add("open");
+      document.body.classList.add("drawer-open");
+    }
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      overlay.classList.remove("open");
+      document.body.classList.remove("drawer-open");
+    }
+    menuBtn.addEventListener("click", openDrawer);
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    overlay.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeDrawer();
+    });
+    var links = drawer.querySelectorAll("a.drawer-link");
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener("click", closeDrawer);
+    }
+    // زر المطور يفتح النافذة المنبثقة (يوصلها common.js) ويقفل الدرج
+    if (devBtn) devBtn.addEventListener("click", closeDrawer);
+  }
+
   // ---------- تشغيل ----------
   initVerseOfDay();
   initAdhkarPreview();
+  initDrawer();
   loadPrayerTimes();
   renderTopStrip(null); // التاريخ الميلادي فورًا حتى قبل وصول الهجري
   setInterval(tickCountdown, 1000);
