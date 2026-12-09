@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -46,6 +46,42 @@
 </header>
 
 <main>
+  <!-- الشريط العلوي: التاريخ الهجري والميلادي + الصلاة القادمة -->
+  <div class="home-top-strip" id="topStrip">
+    <div class="top-strip-dates">
+      <span class="top-strip-hijri" id="hijriDate"></span>
+      <span class="top-strip-greg" id="gregDate"></span>
+    </div>
+    <div class="top-strip-prayer">
+      <span class="top-strip-prayer-label" id="nextPrayerLabel">الصلاة القادمة</span>
+      <span class="top-strip-prayer-time" id="nextPrayerTime">جارٍ التحميل…</span>
+    </div>
+  </div>
+
+  <!-- مواقيت الصلاة — القاهرة -->
+  <section class="home-section" aria-label="مواقيت الصلاة">
+    <h2 class="home-section-title">مواقيت الصلاة — القاهرة</h2>
+    <div class="prayer-grid" id="prayerGrid"></div>
+    <p class="prayer-note" id="prayerNote">جارٍ تحميل مواقيت اليوم…</p>
+  </section>
+
+  <!-- آية اليوم -->
+  <section class="home-section" aria-label="آية اليوم">
+    <h2 class="home-section-title">آية اليوم</h2>
+    <div class="verse-card">
+      <p class="verse-text" id="verseText"></p>
+      <p class="verse-ref" id="verseRef"></p>
+    </div>
+  </section>
+
+  <!-- معاينة أذكار -->
+  <section class="home-section" aria-label="من الأذكار">
+    <h2 class="home-section-title">من الأذكار</h2>
+    <div id="adhkarPreviewList"></div>
+    <a class="section-more-link" href="zikr.html?cat=morning">عرض كل أذكار الصباح ←</a>
+  </section>
+
+  <h2 class="home-section-title home-sections-title">أقسام الموقع</h2>
   <div class="home-grid">
 
     <a class="home-card" href="zikr.html?cat=afterPrayer">
@@ -162,6 +198,8 @@
 </footer>
 
 <script defer src="common.js?v=12"></script>
+<script defer src="zikr-data.js?v=8"></script>
+<script defer src="home.js?v=1"></script>
 <script>
   var devCard = document.getElementById("developerCard");
   if (devCard) {
