@@ -102,6 +102,11 @@ body[data-accent="violet"] {
   --border-gold: rgba(138, 99, 210, 0.28); --border-gold-bright: rgba(177, 143, 232, 0.6);
   --glow-gold: 0 0 0 1px var(--border-gold-bright), 0 0 24px -4px rgba(138, 99, 210, 0.4);
 }
+body[data-accent="white"] {
+  --gold-deep: #B8B8B8; --gold: #EDEDED; --gold-bright: #FFFFFF; --gold-pale: #FFFFFF;
+  --border-gold: rgba(255, 255, 255, 0.28); --border-gold-bright: rgba(255, 255, 255, 0.6);
+  --glow-gold: 0 0 0 1px var(--border-gold-bright), 0 0 24px -4px rgba(255, 255, 255, 0.35);
+}
 
 /* ---------- اسم الثيم الحالي بجانب زرار التبديل ---------- */
 .theme-btn .btn-content { display: inline-flex; align-items: center; gap: 6px; }

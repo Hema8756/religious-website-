@@ -7,7 +7,7 @@
   // كل ثيم له لوحة ألوان تمييز متناسقة معاه بس (مش أي لون مع أي ثيم)
   var THEMES = [
     { id: "dark",  name: "داكن",  cls: "",            themeColor: "#07070A",
-      accents: ["gold", "emerald", "teal", "rose", "blue", "violet"], defaultAccent: "gold" },
+      accents: ["gold", "emerald", "teal", "rose", "blue", "violet", "white"], defaultAccent: "gold" },
     { id: "light", name: "فاتح",  cls: "light-theme", themeColor: "#F7F2E6",
       accents: ["emerald", "teal", "rose", "blue", "violet"], defaultAccent: "emerald" },
     { id: "green", name: "أخضر",  cls: "theme-green", themeColor: "#06130C",
@@ -64,14 +64,15 @@
   }
   initTheme();
 
-  // ---------- لون التمييز: ذهبي / زمردي / فيروزي / وردي / أزرق / بنفسجي ----------
+  // ---------- لون التمييز: ذهبي / زمردي / فيروزي / وردي / أزرق / بنفسجي / أبيض ----------
   var ACCENTS = [
     { id: "gold",    name: "ذهبي",   main: "#C9A227", bright: "#E9CB6E" },
     { id: "emerald", name: "زمردي",  main: "#2FA97C", bright: "#5ED3A5" },
     { id: "teal",    name: "فيروزي", main: "#2AA5A0", bright: "#6ED3CE" },
     { id: "rose",    name: "وردي",   main: "#C25E7E", bright: "#E89AAF" },
     { id: "blue",    name: "أزرق",   main: "#4A7FD6", bright: "#7FA8E8" },
-    { id: "violet",  name: "بنفسجي", main: "#8A63D2", bright: "#B18FE8" }
+    { id: "violet",  name: "بنفسجي", main: "#8A63D2", bright: "#B18FE8" },
+    { id: "white",   name: "أبيض",   main: "#EDEDED", bright: "#FFFFFF" }
   ];
   var DROP_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>';
 
