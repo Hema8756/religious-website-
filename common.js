@@ -3,12 +3,15 @@
 
   var themeToggleBtn = document.getElementById("themeToggleBtn");
 
-  // ---------- الثيمات: داكن / فاتح / ورقي / أخضر ----------
+  // ---------- الثيمات: داكن / فاتح / أخضر ----------
+  // كل ثيم له لوحة ألوان تمييز متناسقة معاه بس (مش أي لون مع أي ثيم)
   var THEMES = [
-    { id: "dark",  name: "داكن",  cls: "",            themeColor: "#07070A" },
-    { id: "light", name: "فاتح",  cls: "light-theme", themeColor: "#F7F2E6" },
-    { id: "sepia", name: "ورقي",  cls: "theme-sepia", themeColor: "#F3EAD3" },
-    { id: "green", name: "أخضر",  cls: "theme-green", themeColor: "#06130C" }
+    { id: "dark",  name: "داكن",  cls: "",            themeColor: "#07070A",
+      accents: ["gold", "emerald", "teal", "rose", "blue", "violet"], defaultAccent: "gold" },
+    { id: "light", name: "فاتح",  cls: "light-theme", themeColor: "#F7F2E6",
+      accents: ["emerald", "teal", "rose", "blue", "violet"], defaultAccent: "emerald" },
+    { id: "green", name: "أخضر",  cls: "theme-green", themeColor: "#06130C",
+      accents: ["gold", "emerald", "teal"], defaultAccent: "gold" }
   ];
   var MOON_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
   var SUN_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
@@ -24,7 +27,7 @@
     if (!themeToggleBtn) return;
     var content = themeToggleBtn.querySelector(".btn-content");
     if (!content) return;
-    var isLightTheme = theme.id === "light" || theme.id === "sepia";
+    var isLightTheme = theme.id === "light";
     content.innerHTML = (isLightTheme ? SUN_ICON : MOON_ICON) +
       '<span class="theme-name-label">' + theme.name + '</span>';
     themeToggleBtn.title = "الثيم الحالي: " + theme.name + " — اضغط للتبديل";
@@ -32,12 +35,13 @@
 
   function applyTheme(id) {
     var theme = getTheme(id);
-    document.body.classList.remove("light-theme", "theme-sepia", "theme-green");
+    document.body.classList.remove("light-theme", "theme-green");
     if (theme.cls) document.body.classList.add(theme.cls);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme.themeColor);
     try { localStorage.setItem("site_theme", theme.id); } catch (e) {}
     updateThemeIcon(theme);
+    syncAccentWithTheme(theme);
     return theme;
   }
 
@@ -71,12 +75,50 @@
   ];
   var DROP_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>';
 
-  function applyAccent(id) {
-    var known = false;
+  function currentTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem("site_theme"); } catch (e) {}
+    return getTheme(saved || "dark");
+  }
+
+  function themeAccents(theme) {
+    return (theme && theme.accents) ? theme.accents
+      : ["gold", "emerald", "teal", "rose", "blue", "violet"];
+  }
+
+  function themeDefaultAccent(theme) {
+    return (theme && theme.defaultAccent) ? theme.defaultAccent : "gold";
+  }
+
+  // لما الثيم يتغير: نعيد بناء نقط اختيار اللون عشان تظهر ألوان الثيم بس،
+  // ولو لون التمييز الحالي مش متناسق مع الثيم الجديد نرجّعه للون الافتراضي بتاعه
+  function renderAccentDots(theme) {
+    var panel = document.getElementById("accentPanel");
+    if (!panel) return;
+    theme = theme || currentTheme();
+    var allowed = themeAccents(theme);
+    var html = "";
     for (var i = 0; i < ACCENTS.length; i++) {
-      if (ACCENTS[i].id === id) { known = true; break; }
+      if (allowed.indexOf(ACCENTS[i].id) === -1) continue;
+      html += '<button type="button" class="accent-dot" data-accent="' + ACCENTS[i].id +
+        '" title="' + ACCENTS[i].name + '" aria-label="لون ' + ACCENTS[i].name + '"' +
+        ' style="background: linear-gradient(135deg, ' + ACCENTS[i].bright + ', ' + ACCENTS[i].main + ')"></button>';
     }
-    if (!known) id = "gold";
+    panel.innerHTML = html;
+  }
+
+  function syncAccentWithTheme(theme) {
+    theme = theme || currentTheme();
+    var saved = null;
+    try { saved = localStorage.getItem("site_accent"); } catch (e) {}
+    renderAccentDots(theme);
+    applyAccent(saved || themeDefaultAccent(theme));
+  }
+
+  function applyAccent(id) {
+    var theme = currentTheme();
+    var allowed = themeAccents(theme);
+    if (allowed.indexOf(id) === -1) id = themeDefaultAccent(theme);
     document.body.setAttribute("data-accent", id);
     try { localStorage.setItem("site_accent", id); } catch (e) {}
     var panel = document.getElementById("accentPanel");
@@ -98,16 +140,11 @@
     group.appendChild(themeToggleBtn);
     var picker = document.createElement("div");
     picker.className = "accent-picker";
-    var dotsHtml = "";
-    for (var i = 0; i < ACCENTS.length; i++) {
-      dotsHtml += '<button type="button" class="accent-dot" data-accent="' + ACCENTS[i].id +
-        '" title="' + ACCENTS[i].name + '" aria-label="لون ' + ACCENTS[i].name + '"' +
-        ' style="background: linear-gradient(135deg, ' + ACCENTS[i].bright + ', ' + ACCENTS[i].main + ')"></button>';
-    }
     picker.innerHTML = '<button type="button" class="accent-btn" id="accentToggleBtn" title="لون التمييز" aria-label="لون التمييز">' +
       '<span class="btn-content">' + DROP_ICON + '</span></button>' +
-      '<div class="accent-panel" id="accentPanel">' + dotsHtml + '</div>';
+      '<div class="accent-panel" id="accentPanel"></div>';
     group.appendChild(picker);
+    renderAccentDots();
     var toggleBtn = document.getElementById("accentToggleBtn");
     var panel = document.getElementById("accentPanel");
     toggleBtn.addEventListener("click", function (e) {
