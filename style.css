@@ -1284,29 +1284,41 @@ body.light-theme .reciter-row.selected .reciter-row-check { background: var(--go
 .player-times { max-width: 100%; }
 
 /* ---------- شريط التنقل: زر مركزي بارز (Center action button) ---------- */
-body { padding-bottom: 98px; }
+/* هندسة ثابتة: شريط 64px، خمسة أعمدة متساوية، تسميات على خط أساس واحد
+   (أعلى التسمية عند 42px من أعلى الشريط)، ودائرة مركزية 56px مركزها
+   عند 4px من أعلى الشريط، وقصّة بنفس المركز ونصف قطر 35px (28+7 فراغ). */
+body { padding-bottom: 110px; }
 .bottom-nav {
+  height: 64px; padding: 0 10px;
   background: transparent; border: none; box-shadow: none;
-  backdrop-filter: none; padding: 6px 10px 8px; align-items: flex-end;
+  backdrop-filter: none; align-items: stretch;
 }
 .bottom-nav::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
   background: var(--panel-solid);
   border: 1px solid var(--border-gold);
-  border-radius: 999px;
+  border-radius: 32px;
   box-shadow: var(--shadow-deep), 0 8px 32px -12px var(--border-gold-bright);
-  /* قصّة منحنية أعلى الشريط حول الزر المركزي */
-  -webkit-mask-image: radial-gradient(circle 37px at 50% -8px, transparent 36px, #000 37px);
-  mask-image: radial-gradient(circle 37px at 50% -8px, transparent 36px, #000 37px);
+  /* قصّة منحنية متمركزة تمامًا حول الزر المركزي */
+  -webkit-mask-image: radial-gradient(circle 35px at 50% 4px, transparent 34px, #000 35px);
+  mask-image: radial-gradient(circle 35px at 50% 4px, transparent 34px, #000 35px);
 }
-.bottom-nav-item { position: relative; z-index: 1; min-height: 44px; justify-content: flex-end; }
+.bottom-nav-item {
+  position: relative; z-index: 1;
+  height: 64px; min-height: 44px;
+  justify-content: flex-end; gap: 4px;
+  padding: 0 2px 8px; border-radius: 32px;
+}
+.bottom-nav-item span { display: block; line-height: 14px; }
 .bottom-nav-item.active { background: transparent; color: var(--gold-bright); }
 body.light-theme .bottom-nav-item.active { color: var(--gold-deep); }
 /* العنصر الأوسط (الأذكار): دائرة بارزة متوهجة بلون التمييز */
-.bottom-nav-item:nth-child(3) { gap: 3px; }
+.bottom-nav-item:nth-child(3) { gap: 10px; }
+.bottom-nav-item:nth-child(3):active { transform: none; }
 .bottom-nav-item:nth-child(3) .icon-svg {
+  display: block; flex: none;
   width: 56px; height: 56px; padding: 15px; border-radius: 50%;
-  margin-top: -30px;
+  margin-top: -24px;
   background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 72%);
   color: var(--void-1);
   border: 3px solid var(--panel-solid);
@@ -1316,9 +1328,9 @@ body.light-theme .bottom-nav-item.active { color: var(--gold-deep); }
 body.light-theme .bottom-nav-item:nth-child(3) .icon-svg { color: #FFFDF7; }
 .bottom-nav-item:nth-child(3):hover .icon-svg,
 .bottom-nav-item:nth-child(3).active .icon-svg {
-  transform: translateY(-2px) scale(1.05);
   box-shadow: 0 14px 32px -8px var(--gold), var(--glow-gold);
 }
+.bottom-nav-item:nth-child(3):active .icon-svg { transform: scale(0.96); }
 .bottom-nav-item:nth-child(3) span { color: var(--ink-muted); }
 .bottom-nav-item:nth-child(3).active span { color: var(--gold-bright); }
 body.light-theme .bottom-nav-item:nth-child(3).active span { color: var(--gold-deep); }
