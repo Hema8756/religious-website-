@@ -326,3 +326,55 @@
     if (confirm(message)) onYes();
   };
 })();
+
+/* أنيميشن خفيف: ظهور تدريجي عند التمرير + نبضة أرقام العدّ */
+(function () {
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* نبضة رقم العدّ في الأذكار */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".count-btn") : null;
+    if (!btn || reduced) return;
+    var badge = btn.querySelector(".count-badge");
+    if (!badge) return;
+    badge.classList.remove("pop");
+    void badge.offsetWidth;
+    badge.classList.add("pop");
+  });
+
+  /* نبضة رقم المسبحة عند تغيّره */
+  var counter = document.getElementById("counterNumber");
+  if (counter && !reduced && "MutationObserver" in window) {
+    new MutationObserver(function () {
+      counter.classList.remove("pop");
+      void counter.offsetWidth;
+      counter.classList.add("pop");
+    }).observe(counter, { childList: true, characterData: true, subtree: true });
+  }
+
+  /* ظهور الكروت والأقسام عند دخولها الشاشة (مرة واحدة) */
+  if (reduced || !("IntersectionObserver" in window)) return;
+  var els = document.querySelectorAll(
+    ".home-section, .prayer-card, .verse-card, .preview-zikr-card, .dua-card," +
+    " .ramadan-countdown, .countdown-cell, .zikr-card, .quran-select-card," +
+    " .surah-view-card, .tasbih-left, .tasbih-right, .home-top-strip"
+  );
+  if (!els.length) return;
+  document.body.classList.add("js-anim");
+  var vh = window.innerHeight || 800;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, i) {
+      if (!entry.isIntersecting) return;
+      entry.target.style.transitionDelay = Math.min(i * 60, 240) + "ms";
+      entry.target.classList.add("in");
+      io.unobserve(entry.target);
+      setTimeout(function () { entry.target.style.transitionDelay = ""; }, 800);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+  els.forEach(function (el) {
+    /* ما هو ظاهر أصلًا يبقى ظاهرًا بدون وميض */
+    if (el.getBoundingClientRect().top < vh * 0.92) return;
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();

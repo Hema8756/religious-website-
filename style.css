@@ -1346,3 +1346,102 @@ body.light-theme .bottom-nav-item.active::after {
 .bottom-nav-item:focus-visible {
   outline: 2px solid var(--gold-bright); outline-offset: -4px;
 }
+
+/* ================================================================
+   أنيميشن خفيف — روح للموقع (transform/opacity فقط، بدون ثقل)
+   ================================================================ */
+/* ضغطة الأزرار: انكماش بسيط يعطي إحساس اللمس */
+button, .tab-btn, .dhikr-chip, .drawer-link, .reciter-row, .surah-dropdown-item {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active, .tab-btn:active, .count-btn:active, .copy-btn:active,
+.share-btn:active, .font-btn:active, .custom-dhikr-add:active,
+.reciter-picker-btn:active, .surah-dropdown-toggle:active {
+  transform: scale(0.96);
+}
+.icon-btn:active, .theme-btn:active, .menu-btn:active, .home-btn:active,
+.back-btn:active, .accent-btn:active, .drawer-close:active,
+.player-circle-btn:active, .player-pill-btn:active, .player-collapse-btn:active,
+.player-eye-btn:active { transform: scale(0.92); }
+.player-play-btn:active { transform: scale(0.94); }
+.dhikr-chip:active, .drawer-link:active, .reciter-row:active { transform: scale(0.985); }
+.accent-dot { transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+.accent-dot:hover { transform: scale(1.18); }
+.accent-dot:active { transform: scale(0.9); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+.dhikr-chip:focus-visible, .drawer-link:focus-visible {
+  outline: 2px solid var(--gold-bright); outline-offset: 2px;
+}
+
+/* رفع خفيف عند المرور (أجهزة بماوس فقط) */
+@media (hover: hover) {
+  .prayer-card, .dua-card, .zikr-card, .verse-card, .preview-zikr-card,
+  .countdown-cell, .quran-select-card {
+    transition: transform 0.3s var(--ease), border-color 0.35s var(--ease),
+                box-shadow 0.3s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease);
+  }
+  .prayer-card:hover, .dua-card:hover, .zikr-card:hover,
+  .preview-zikr-card:hover, .countdown-cell:hover {
+    transform: translateY(-2px); border-color: var(--border-gold-bright);
+  }
+  .drawer-link { transition: background 0.25s var(--ease), transform 0.25s var(--ease); }
+  .drawer-link:hover { transform: translateX(-3px); }
+  .bottom-nav-item:hover .icon-svg { transform: translateY(-1px); }
+}
+.bottom-nav-item .icon-svg { transition: transform 0.25s var(--ease); }
+.bottom-nav-item.active .icon-svg { transform: translateY(-1px) scale(1.06); }
+
+/* ظهور تدريجي عند التمرير (يُفعَّل من common.js، والمحتوى ظاهر بدون JS) */
+body.js-anim .reveal {
+  opacity: 0; transform: translateY(16px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease),
+              border-color 0.35s var(--ease), background 0.35s var(--ease), color 0.35s var(--ease);
+}
+body.js-anim .reveal.in { opacity: 1; transform: translateY(0); }
+
+/* انتقال ألوان الثيم على الأسطح الأساسية */
+.bottom-nav, .side-drawer, .player-sheet, .home-card, .home-top-strip,
+.ramadan-countdown, .resume-banner, .picker-sheet, .surah-view-card {
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+              border-color 0.35s var(--ease), box-shadow 0.35s var(--ease),
+              transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s var(--ease);
+}
+.side-drawer { transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s var(--ease); }
+.side-drawer.open .drawer-link { animation: fadeUp 0.4s var(--ease) both; }
+.side-drawer.open .drawer-link:nth-child(1) { animation-delay: 0.04s; }
+.side-drawer.open .drawer-link:nth-child(2) { animation-delay: 0.08s; }
+.side-drawer.open .drawer-link:nth-child(3) { animation-delay: 0.12s; }
+.side-drawer.open .drawer-link:nth-child(4) { animation-delay: 0.16s; }
+.side-drawer.open .drawer-link:nth-child(5) { animation-delay: 0.2s; }
+.side-drawer.open .drawer-link:nth-child(6) { animation-delay: 0.24s; }
+.side-drawer.open .drawer-link:nth-child(7) { animation-delay: 0.28s; }
+.side-drawer.open .drawer-link:nth-child(8) { animation-delay: 0.32s; }
+.side-drawer.open .drawer-link:nth-child(n+9) { animation-delay: 0.36s; }
+
+/* فتح المشغّل بنعومة */
+.player-body { animation: fadeUp 0.35s var(--ease) both; }
+.player-sheet.collapsed .player-body { animation: none; }
+
+/* لمسات روح: الشعار يطفو بهدوء، وبطاقة الآية تتنفس بلمعة ذهبية خفيفة */
+@keyframes logoFloat { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.arch-inner { animation: logoFloat 3.2s ease-in-out infinite alternate; }
+.verse-card { position: relative; overflow: hidden; }
+.verse-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 0%, rgba(233, 203, 110, 0.14), transparent 65%);
+  opacity: 0.35; animation: verseGlow 4.5s ease-in-out infinite alternate;
+}
+@keyframes verseGlow { from { opacity: 0.2; } to { opacity: 0.65; } }
+.player-sheet .verse-card::after { display: none; }
+
+/* نبضة العدد عند العدّ (أذكار + مسبحة) */
+@keyframes countPop { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.count-badge.pop, .counter-number.pop { animation: countPop 0.32s var(--ease); }
+.count-badge { display: inline-block; }
+.mini-bead, .tasbih-bead-dot { transition: transform 0.25s var(--ease), background 0.25s var(--ease); }
+.mini-bead.on, .tasbih-bead-dot.on { transform: scale(1.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  body.js-anim .reveal { opacity: 1 !important; transform: none !important; }
+}
