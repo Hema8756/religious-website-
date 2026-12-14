@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -73,10 +73,18 @@
   </div>
 
   <div class="quran-select-card audio-player-container">
-    <label style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:4px;">اختر القارئ (أكثر من 100 قارئ من MP3Quran):</label>
-    <input type="text" id="reciterSearchInput" class="quran-search-input" placeholder="ابحث باسم القارئ..." style="margin-bottom:8px;" />
-    <select id="reciterSelect" class="quran-select">
-      <option value="">جاري تحميل القراء من API...</option>
+    <label style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:4px;">اختر القارئ:</label>
+    <button type="button" class="reciter-picker-btn" id="reciterPickerBtn" aria-haspopup="dialog" aria-expanded="false">
+      <span class="reciter-picker-text">
+        <span class="reciter-picker-name" id="reciterPickerName">جاري تحميل القراء…</span>
+        <span class="reciter-picker-rewaya" id="reciterPickerRewaya"></span>
+      </span>
+      <span class="chev">
+        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </span>
+    </button>
+    <select id="reciterSelect" class="quran-select visually-hidden" aria-hidden="true" tabindex="-1">
+      <option value="">جاري تحميل القراء…</option>
     </select>
     <audio id="quranAudio" class="quran-audio-element" preload="metadata"></audio>
     <div class="player-sheet" id="audioPlayer">
@@ -181,6 +189,20 @@
 
   <p class="empty-state" id="quranEmptyState">اختر سورة وقارئاً للاستماع إلى التلاوة مباشرة.</p>
 
+  <div class="picker-overlay" id="reciterPicker" hidden>
+    <div class="picker-backdrop" id="reciterPickerBackdrop"></div>
+    <div class="picker-sheet" role="dialog" aria-modal="true" aria-label="اختر القارئ">
+      <div class="picker-handle" aria-hidden="true"></div>
+      <div class="picker-head">
+        <span class="picker-title">اختر القارئ</span>
+        <button type="button" class="picker-close-btn" id="reciterPickerClose" aria-label="إغلاق">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <input type="text" id="reciterSearchInput" class="quran-search-input picker-search" placeholder="ابحث باسم القارئ..." />
+      <div class="picker-list" id="reciterPickerList"></div>
+    </div>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -189,6 +211,6 @@
 
 <script defer src="common.js?v=14"></script>
 <script defer src="quran.js?v=8"></script>
-<script defer src="quran-app.js?v=9"></script>
+<script defer src="quran-app.js?v=10"></script>
 </body>
 </html>

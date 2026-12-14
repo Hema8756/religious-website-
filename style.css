@@ -1163,3 +1163,122 @@ body.drawer-open { overflow: hidden; }
 .drawer-link-icon .icon-svg { width: 1.35rem; height: 1.35rem; }
 .drawer-link-text { display: flex; flex-direction: column; gap: 1px; align-items: flex-start; }
 .drawer-link-desc { font-size: 0.72rem; font-weight: 400; color: var(--ink-faint); }
+
+/* ---------- منتقي القراء المخصص ---------- */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.reciter-picker-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--panel); border: 1px solid var(--border-gold); border-radius: var(--radius-md);
+  padding: 12px 16px; cursor: pointer; color: var(--ink); font-family: var(--font-body);
+  text-align: start; min-width: 0;
+}
+.reciter-picker-btn:hover { border-color: var(--border-gold-bright); }
+.reciter-picker-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.reciter-picker-name {
+  font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reciter-picker-rewaya {
+  font-size: 0.74rem; color: var(--ink-faint);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reciter-picker-rewaya:empty { display: none; }
+.reciter-picker-btn .chev { flex-shrink: 0; color: var(--gold-bright); display: flex; }
+body.light-theme .reciter-picker-btn .chev { color: var(--gold-deep); }
+
+body.picker-open { overflow: hidden; }
+.picker-overlay { position: fixed; inset: 0; z-index: 200; }
+.picker-overlay[hidden] { display: none; }
+.picker-backdrop {
+  position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55);
+  opacity: 0; transition: opacity 0.25s var(--ease);
+}
+.picker-overlay.open .picker-backdrop { opacity: 1; }
+.picker-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin-inline: auto;
+  width: 100%; max-width: 560px; max-height: 82dvh;
+  display: flex; flex-direction: column;
+  background: var(--card-bg), var(--void-2); color: var(--ink);
+  border: 1px solid var(--border-gold-bright); border-bottom: none;
+  border-radius: 24px 24px 0 0; box-shadow: var(--shadow-deep);
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(24px); opacity: 0;
+  transition: transform 0.28s var(--ease), opacity 0.28s var(--ease);
+}
+.picker-overlay.open .picker-sheet { transform: translateY(0); opacity: 1; }
+@media (min-width: 640px) {
+  .picker-sheet {
+    bottom: 24px; border-bottom: 1px solid var(--border-gold-bright);
+    border-radius: 24px; max-height: 78dvh;
+  }
+}
+.picker-handle {
+  width: 40px; height: 4px; border-radius: 999px; margin: 0 auto 10px; flex-shrink: 0;
+  background: var(--border-gold-bright); opacity: 0.7;
+}
+.picker-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 10px; flex-shrink: 0;
+}
+.picker-title { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--ink); }
+.picker-close-btn {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--panel); border: 1px solid var(--border-gold); color: var(--ink-muted);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.picker-close-btn:hover { border-color: var(--border-gold-bright); color: var(--gold-bright); }
+body.light-theme .picker-close-btn:hover { color: var(--gold-deep); }
+.picker-close-btn .icon-svg { width: 16px; height: 16px; }
+.picker-search { margin-bottom: 10px; flex-shrink: 0; }
+.picker-list { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+.reciter-row {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: transparent; border: none; border-bottom: 1px solid var(--border-gold);
+  padding: 11px 10px; cursor: pointer; color: var(--ink);
+  font-family: var(--font-body); text-align: start; border-radius: 10px; min-width: 0;
+}
+.reciter-row:last-child { border-bottom: none; }
+.reciter-row:hover { background: var(--panel); }
+.reciter-row-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.reciter-row-name {
+  font-size: 0.95rem; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reciter-row-rewaya {
+  font-size: 0.74rem; color: var(--ink-faint);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.reciter-row-check {
+  flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border-gold); color: transparent;
+}
+.reciter-row-check .icon-svg { width: 14px; height: 14px; }
+.reciter-row.selected { background: var(--panel); }
+.reciter-row.selected .reciter-row-name { color: var(--gold-bright); }
+body.light-theme .reciter-row.selected .reciter-row-name { color: var(--gold-deep); }
+.reciter-row.selected .reciter-row-check {
+  color: var(--void-1); background: var(--gold-bright); border-color: var(--gold-bright);
+}
+body.light-theme .reciter-row.selected .reciter-row-check { background: var(--gold); border-color: var(--gold); }
+.picker-empty { text-align: center; color: var(--ink-muted); padding: 26px 10px; font-size: 0.9rem; }
+
+/* ---------- حماية المشغل من الفيض خارج المستطيل ---------- */
+.player-sheet { width: 100%; }
+.player-head { min-width: 0; }
+.player-titles { overflow: hidden; }
+.player-surah, .player-reciter {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+.player-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.player-sheet .verse-card { overflow-x: hidden; max-width: 100%; }
+.verse-card-text { overflow-wrap: break-word; max-width: 100%; }
+.audio-track { margin-inline: 8px; }
+.audio-progress { max-width: 100%; }
+.player-controls { flex-wrap: wrap; gap: min(20px, 5vw); max-width: 100%; }
+.player-actions { flex-wrap: wrap; max-width: 100%; }
+.player-pill-btn { max-width: 100%; }
+.player-times { max-width: 100%; }

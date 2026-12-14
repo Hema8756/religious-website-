@@ -339,33 +339,113 @@
       });
   }
 
+  function updateReciterPickerBtn() {
+    var reciter = recitersList.length ? currentReciter() : null;
+    if (els.reciterPickerName) {
+      els.reciterPickerName.textContent = reciter ? reciter.name : "جاري تحميل القراء…";
+    }
+    if (els.reciterPickerRewaya) {
+      els.reciterPickerRewaya.textContent = reciter && reciter.rewaya ? reciter.rewaya : "";
+    }
+  }
+
   function populateReciters() {
+    var prevId = els.reciterSelect.value;
     els.reciterSelect.innerHTML = "";
-    if(!filteredReciters.length) {
+    if (!recitersList.length) {
       var opt = document.createElement("option");
       opt.textContent = "لم يتم العثور على قراء";
       els.reciterSelect.appendChild(opt);
+      updateReciterPickerBtn();
+      renderReciterPicker("");
       return;
     }
-    filteredReciters.forEach(function (r) {
+    recitersList.forEach(function (r) {
       var opt = document.createElement("option");
       opt.value = r.id;
       opt.textContent = r.name + (r.rewaya ? " (" + r.rewaya + ")" : "");
       els.reciterSelect.appendChild(opt);
     });
+    // الحفاظ على القارئ المختار عند تحديث القائمة من الشبكة
+    var keep = recitersList.some(function (r) { return String(r.id) === String(prevId); });
+    if (keep) els.reciterSelect.value = prevId;
+    updateReciterPickerBtn();
+    renderReciterPicker(els.reciterSearchInput ? els.reciterSearchInput.value : "");
     updateAudioSrc();
   }
 
-  function filterReciters(q) {
+  // ---------- منتقي القراء المخصص (قائمة سفلية بتصميم الموقع) ----------
+  function renderReciterPicker(q) {
+    if (!els.reciterPickerList) return;
     q = (q || "").trim().toLowerCase();
-    if (!q) {
-      filteredReciters = recitersList;
-    } else {
-      filteredReciters = recitersList.filter(function(r) {
-        return r.name.toLowerCase().indexOf(q) !== -1;
-      });
+    var selectedId = els.reciterSelect ? els.reciterSelect.value : "";
+    els.reciterPickerList.innerHTML = "";
+    var shown = 0;
+    recitersList.forEach(function (r) {
+      if (q && r.name.toLowerCase().indexOf(q) === -1 &&
+          (r.rewaya || "").toLowerCase().indexOf(q) === -1) return;
+      shown++;
+      var row = document.createElement("button");
+      row.type = "button";
+      row.className = "reciter-row" + (String(r.id) === String(selectedId) ? " selected" : "");
+      row.setAttribute("aria-pressed", String(r.id) === String(selectedId) ? "true" : "false");
+      var text = document.createElement("span");
+      text.className = "reciter-row-text";
+      var name = document.createElement("span");
+      name.className = "reciter-row-name";
+      name.textContent = r.name;
+      text.appendChild(name);
+      if (r.rewaya) {
+        var rew = document.createElement("span");
+        rew.className = "reciter-row-rewaya";
+        rew.textContent = r.rewaya;
+        text.appendChild(rew);
+      }
+      row.appendChild(text);
+      var check = document.createElement("span");
+      check.className = "reciter-row-check";
+      check.innerHTML = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      row.appendChild(check);
+      row.addEventListener("click", function () { selectReciter(r.id); });
+      els.reciterPickerList.appendChild(row);
+    });
+    if (!shown) {
+      var empty = document.createElement("div");
+      empty.className = "picker-empty";
+      empty.textContent = recitersList.length ? "لا يوجد قارئ بهذا الاسم" : "جاري تحميل القراء…";
+      els.reciterPickerList.appendChild(empty);
     }
-    populateReciters();
+  }
+
+  function selectReciter(id) {
+    els.reciterSelect.value = id;
+    updateReciterPickerBtn();
+    renderReciterPicker(els.reciterSearchInput ? els.reciterSearchInput.value : "");
+    closeReciterPicker();
+    updateAudioSrc();
+    updatePlayerMeta();
+  }
+
+  function openReciterPicker() {
+    if (!els.reciterPicker) return;
+    renderReciterPicker(els.reciterSearchInput ? els.reciterSearchInput.value : "");
+    els.reciterPicker.hidden = false;
+    // إعادة تشغيل حركة الفتح
+    els.reciterPicker.classList.remove("open");
+    void els.reciterPicker.offsetWidth;
+    els.reciterPicker.classList.add("open");
+    if (els.reciterPickerBtn) els.reciterPickerBtn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("picker-open");
+    var sel = els.reciterPickerList ? els.reciterPickerList.querySelector(".reciter-row.selected") : null;
+    if (sel) sel.scrollIntoView({ block: "center" });
+  }
+
+  function closeReciterPicker() {
+    if (!els.reciterPicker || els.reciterPicker.hidden) return;
+    els.reciterPicker.classList.remove("open");
+    if (els.reciterPickerBtn) els.reciterPickerBtn.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("picker-open");
+    setTimeout(function () { els.reciterPicker.hidden = true; }, 260);
   }
 
   function renderSurahList(filter) {
@@ -500,6 +580,13 @@
     els.list = document.getElementById("surahDropdownList");
     els.reciterSelect = document.getElementById("reciterSelect");
     els.reciterSearchInput = document.getElementById("reciterSearchInput");
+    els.reciterPickerBtn = document.getElementById("reciterPickerBtn");
+    els.reciterPickerName = document.getElementById("reciterPickerName");
+    els.reciterPickerRewaya = document.getElementById("reciterPickerRewaya");
+    els.reciterPicker = document.getElementById("reciterPicker");
+    els.reciterPickerList = document.getElementById("reciterPickerList");
+    els.reciterPickerClose = document.getElementById("reciterPickerClose");
+    els.reciterPickerBackdrop = document.getElementById("reciterPickerBackdrop");
     els.reciterStatus = document.getElementById("reciterStatus");
     els.audio = document.getElementById("quranAudio");
     els.audioPlayBtn = document.getElementById("audioPlayBtn");
@@ -542,7 +629,13 @@
     els.toggle.addEventListener("click", function (e) { e.stopPropagation(); toggleList(); });
     els.search.addEventListener("focus", openList);
     els.search.addEventListener("input", function () { renderSurahList(els.search.value); openList(); });
-    els.reciterSearchInput.addEventListener("input", function() { filterReciters(this.value); });
+    els.reciterSearchInput.addEventListener("input", function() { renderReciterPicker(this.value); });
+    if (els.reciterPickerBtn) els.reciterPickerBtn.addEventListener("click", openReciterPicker);
+    if (els.reciterPickerClose) els.reciterPickerClose.addEventListener("click", closeReciterPicker);
+    if (els.reciterPickerBackdrop) els.reciterPickerBackdrop.addEventListener("click", closeReciterPicker);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeReciterPicker();
+    });
 
     document.addEventListener("click", function (e) {
       if (!els.list.contains(e.target) && e.target !== els.toggle && !els.toggle.contains(e.target)) {
