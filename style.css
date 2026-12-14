@@ -1282,3 +1282,43 @@ body.light-theme .reciter-row.selected .reciter-row-check { background: var(--go
 .player-actions { flex-wrap: wrap; max-width: 100%; }
 .player-pill-btn { max-width: 100%; }
 .player-times { max-width: 100%; }
+
+/* ---------- شريط التنقل: زر مركزي بارز (Center action button) ---------- */
+body { padding-bottom: 98px; }
+.bottom-nav {
+  background: transparent; border: none; box-shadow: none;
+  backdrop-filter: none; padding: 6px 10px 8px; align-items: flex-end;
+}
+.bottom-nav::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: var(--panel-solid);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  box-shadow: var(--shadow-deep), 0 8px 32px -12px var(--border-gold-bright);
+  /* قصّة منحنية أعلى الشريط حول الزر المركزي */
+  -webkit-mask-image: radial-gradient(circle 37px at 50% -8px, transparent 36px, #000 37px);
+  mask-image: radial-gradient(circle 37px at 50% -8px, transparent 36px, #000 37px);
+}
+.bottom-nav-item { position: relative; z-index: 1; min-height: 44px; justify-content: flex-end; }
+.bottom-nav-item.active { background: transparent; color: var(--gold-bright); }
+body.light-theme .bottom-nav-item.active { color: var(--gold-deep); }
+/* العنصر الأوسط (الأذكار): دائرة بارزة متوهجة بلون التمييز */
+.bottom-nav-item:nth-child(3) { gap: 3px; }
+.bottom-nav-item:nth-child(3) .icon-svg {
+  width: 56px; height: 56px; padding: 15px; border-radius: 50%;
+  margin-top: -30px;
+  background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 72%);
+  color: var(--void-1);
+  border: 3px solid var(--panel-solid);
+  box-shadow: 0 10px 26px -8px var(--gold), var(--glow-gold);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+body.light-theme .bottom-nav-item:nth-child(3) .icon-svg { color: #FFFDF7; }
+.bottom-nav-item:nth-child(3):hover .icon-svg,
+.bottom-nav-item:nth-child(3).active .icon-svg {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 14px 32px -8px var(--gold), var(--glow-gold);
+}
+.bottom-nav-item:nth-child(3) span { color: var(--ink-muted); }
+.bottom-nav-item:nth-child(3).active span { color: var(--gold-bright); }
+body.light-theme .bottom-nav-item:nth-child(3).active span { color: var(--gold-deep); }
