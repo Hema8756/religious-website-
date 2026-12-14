@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 
@@ -79,18 +79,64 @@
       <option value="">جاري تحميل القراء من API...</option>
     </select>
     <audio id="quranAudio" class="quran-audio-element" preload="metadata"></audio>
-    <div class="audio-player" id="audioPlayer">
-      <button class="audio-play-btn" id="audioPlayBtn" aria-label="تشغيل">
-        <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-      </button>
-      <div class="audio-track" id="audioTrack">
-        <div class="audio-progress" id="audioProgress"></div>
-        <div class="audio-thumb" id="audioThumb"></div>
+    <div class="player-sheet" id="audioPlayer">
+      <div class="player-handle" aria-hidden="true"></div>
+      <div class="player-head">
+        <div class="player-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </div>
+        <div class="player-titles">
+          <div class="player-surah" id="playerSurahTitle">اختر سورة للاستماع</div>
+          <div class="player-reciter" id="playerReciterName"></div>
+          <div class="player-chips">
+            <span class="player-chip" id="playerChipSource">المصدر: MP3Quran</span>
+            <span class="player-chip" id="playerChipMeta" style="display:none;"></span>
+          </div>
+        </div>
+        <button class="player-collapse-btn" id="playerCollapseBtn" aria-label="طي المشغل" aria-expanded="true">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
       </div>
-      <span class="audio-time" id="audioTime">0:00 / 0:00</span>
-      <button class="audio-mute-btn" id="audioMuteBtn" aria-label="كتم الصوت">
-        <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-      </button>
+      <div class="player-body" id="playerBody">
+        <button class="player-eye-btn" id="playerEyeBtn" aria-label="إظهار أو إخفاء الآيات" aria-pressed="true">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+        <div class="verse-card" id="verseCard">
+          <p class="verse-card-text" id="verseCardText">اختر سورة من الفهرس، وستظهر آيات الصفحة هنا بخط المصحف أثناء الاستماع.</p>
+        </div>
+        <div class="audio-track" id="audioTrack">
+          <div class="audio-progress" id="audioProgress"></div>
+          <div class="audio-thumb" id="audioThumb"></div>
+        </div>
+        <div class="player-times">
+          <span id="audioElapsed">00:00</span>
+          <span id="audioRemaining">-00:00</span>
+        </div>
+        <div class="player-controls">
+          <button class="player-circle-btn" id="audioNextBtn" aria-label="السورة التالية" title="السورة التالية">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6h2v12h-2z"/></svg>
+          </button>
+          <button class="player-play-btn" id="audioPlayBtn" aria-label="تشغيل">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <button class="player-circle-btn" id="audioPrevBtn" aria-label="السورة السابقة" title="السورة السابقة">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18 18l-8.5-6L18 6v12zM8 6H6v12h2z"/></svg>
+          </button>
+          <button class="player-circle-btn" id="audioRepeatBtn" aria-label="تكرار السورة" title="تكرار السورة" aria-pressed="false">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+          </button>
+        </div>
+        <div class="player-actions">
+          <button class="player-pill-btn" id="playerSpeedBtn" aria-label="سرعة التشغيل">1×</button>
+          <button class="player-pill-btn player-fullscreen-btn" id="playerFullscreenBtn">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+            شاشة كاملة
+          </button>
+          <button class="player-circle-btn player-mute-btn" id="audioMuteBtn" aria-label="كتم الصوت">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+          </button>
+        </div>
+      </div>
     </div>
     <div id="reciterStatus" style="font-size:0.75rem; color:var(--gold); text-align:center; margin-top:4px;"></div>
   </div>
@@ -144,6 +190,6 @@
 
 <script defer src="common.js?v=14"></script>
 <script defer src="quran.js?v=8"></script>
-<script defer src="quran-app.js?v=8"></script>
+<script defer src="quran-app.js?v=9"></script>
 </body>
 </html>

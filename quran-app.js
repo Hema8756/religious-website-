@@ -108,6 +108,18 @@
     els.audioPlayBtn.setAttribute("aria-label", playing ? "إيقاف مؤقت" : "تشغيل");
   }
 
+  // وقت بصيغة 01:37 مثل مشغلات الصوت
+  function formatClock(s) {
+    if (!isFinite(s) || s === null || s === undefined || s < 0) return "00:00";
+    s = Math.floor(s);
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    var mm = String(m).padStart(2, "0");
+    var ss = String(sec).padStart(2, "0");
+    return h ? h + ":" + mm + ":" + ss : mm + ":" + ss;
+  }
+
   function updateProgress() {
     if (!els.audioProgress || !els.audio) return;
     var dur = els.audio.duration;
@@ -115,7 +127,60 @@
     var pct = (dur && isFinite(dur) && dur > 0) ? (cur / dur) * 100 : 0;
     els.audioProgress.style.width = pct + "%";
     if (els.audioThumb) els.audioThumb.style.left = pct + "%";
-    if (els.audioTime) els.audioTime.textContent = formatTime(cur) + " / " + formatTime(dur);
+    if (els.audioElapsed) els.audioElapsed.textContent = formatClock(cur);
+    if (els.audioRemaining) {
+      els.audioRemaining.textContent = "-" + formatClock(dur && isFinite(dur) ? Math.max(0, dur - cur) : 0);
+    }
+  }
+
+  // ---------- بيانات ورقة المشغل وكارت الآيات ----------
+  function updatePlayerMeta() {
+    if (!els.playerSurahTitle) return;
+    var reciter = recitersList.length ? currentReciter() : null;
+    if (!currentSurah) {
+      els.playerSurahTitle.textContent = "اختر سورة للاستماع";
+      els.playerReciterName.textContent = reciter ? reciter.name : "";
+      if (els.playerChipMeta) els.playerChipMeta.style.display = "none";
+      return;
+    }
+    var mushafPage = surahPages[currentPage];
+    var pageAyahs = currentSurah.ayahs.filter(function (a) { return a.page === mushafPage; });
+    var range = "";
+    if (pageAyahs.length) {
+      range = " من " + toArabicIndic(pageAyahs[0].numberInSurah) +
+        " إلى " + toArabicIndic(pageAyahs[pageAyahs.length - 1].numberInSurah);
+    }
+    els.playerSurahTitle.textContent =
+      toArabicIndic(currentSurah.number) + " ـ " + currentSurah.name.replace(/^سورة\s*/, "") + range;
+    els.playerReciterName.textContent = reciter ? reciter.name : "";
+    if (els.playerChipMeta) {
+      var meta = [];
+      if (reciter && reciter.rewaya) meta.push(reciter.rewaya);
+      meta.push("صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES);
+      els.playerChipMeta.textContent = meta.join(" • ");
+      els.playerChipMeta.style.display = "";
+    }
+  }
+
+  // كارت الآيات: آيات صفحة المصحف الحالية (لا توجد بيانات توقيت لكل آية، فلا مزامنة وهمية)
+  function renderVerseCard() {
+    if (!els.verseCardText) return;
+    if (!currentSurah || !surahPages.length) {
+      els.verseCardText.textContent = "اختر سورة من الفهرس، وستظهر آيات الصفحة هنا بخط المصحف أثناء الاستماع.";
+      return;
+    }
+    var mushafPage = surahPages[currentPage];
+    var pageAyahs = currentSurah.ayahs.filter(function (a) { return a.page === mushafPage; });
+    var html = "";
+    if (currentPage === 0 && currentSurah.number !== 1 && currentSurah.number !== 9) {
+      html += "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>";
+    }
+    pageAyahs.forEach(function (ayah) {
+      html += cleanAyahText(ayah.text) +
+        ' <span class="ayah-end">۝' + toArabicIndic(ayah.numberInSurah) + "</span> ";
+    });
+    els.verseCardText.innerHTML = html;
+    if (els.verseCard) els.verseCard.scrollTop = 0;
   }
 
   function seekFromEvent(e) {
@@ -157,8 +222,61 @@
       els.audioTrack.addEventListener("pointerup", function () { scrubbing = false; });
       els.audioTrack.addEventListener("pointercancel", function () { scrubbing = false; });
     }
+    // السورة التالية / السابقة
+    function goSurah(delta) {
+      if (!currentSurah || !surahs) return;
+      var next = currentSurah.number + delta;
+      if (next < 1 || next > surahs.length) return;
+      var wasPlaying = !els.audio.paused && !els.audio.ended;
+      openSurah(next);
+      if (wasPlaying && els.audio.getAttribute("src")) els.audio.play().catch(function () {});
+    }
+    if (els.audioNextBtn) els.audioNextBtn.addEventListener("click", function () { goSurah(1); });
+    if (els.audioPrevBtn) els.audioPrevBtn.addEventListener("click", function () { goSurah(-1); });
+    // تكرار السورة
+    if (els.audioRepeatBtn) {
+      els.audioRepeatBtn.addEventListener("click", function () {
+        els.audio.loop = !els.audio.loop;
+        els.audioRepeatBtn.classList.toggle("active", els.audio.loop);
+        els.audioRepeatBtn.setAttribute("aria-pressed", els.audio.loop ? "true" : "false");
+      });
+    }
+    // سرعة التشغيل
+    var speeds = [1, 1.25, 1.5, 2, 0.75];
+    var speedIdx = 0;
+    if (els.playerSpeedBtn) {
+      els.playerSpeedBtn.addEventListener("click", function () {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        els.audio.playbackRate = speeds[speedIdx];
+        els.playerSpeedBtn.textContent = speeds[speedIdx] + "×";
+      });
+    }
+    // شاشة كاملة
+    if (els.playerFullscreenBtn && els.audioPlayer) {
+      els.playerFullscreenBtn.addEventListener("click", function () {
+        if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
+        else if (els.audioPlayer.requestFullscreen) { els.audioPlayer.requestFullscreen().catch(function () {}); }
+      });
+    }
+    // طي / فتح المشغل
+    if (els.playerCollapseBtn && els.audioPlayer) {
+      els.playerCollapseBtn.addEventListener("click", function () {
+        var collapsed = els.audioPlayer.classList.toggle("collapsed");
+        els.playerCollapseBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        els.playerCollapseBtn.setAttribute("aria-label", collapsed ? "فتح المشغل" : "طي المشغل");
+      });
+    }
+    // إظهار / إخفاء كارت الآيات
+    if (els.playerEyeBtn && els.verseCard) {
+      els.playerEyeBtn.addEventListener("click", function () {
+        var hidden = els.verseCard.classList.toggle("hidden");
+        els.playerEyeBtn.setAttribute("aria-pressed", hidden ? "false" : "true");
+      });
+    }
     updatePlayIcon();
     updateProgress();
+    updatePlayerMeta();
+    renderVerseCard();
   }
 
   function fetchReciters() {
@@ -293,6 +411,7 @@
     }
 
     els.reciterStatus.textContent = "جاري تشغيل: " + currentSurah.name + " - " + reciter.name;
+    updatePlayerMeta();
     var src = reciter.server + pad3(currentSurah.number) + ".mp3";
     if (els.audio.getAttribute("src") !== src) {
       els.audio.pause();
@@ -352,6 +471,8 @@
     if (pageEl) pageEl.textContent = "صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES;
 
     els.ayahPageInfo.textContent = "صفحة " + mushafPage + " من " + TOTAL_MUSHAF_PAGES;
+    renderVerseCard();
+    updatePlayerMeta();
     els.ayahPrevBtn.disabled = currentPage <= 0;
     els.ayahNextBtn.disabled = currentPage >= totalPages - 1;
     saveLastSurah();
@@ -363,6 +484,9 @@
     els.selectCard.style.display = "";
     els.emptyState.style.display = "";
     currentSurah = null;
+    updatePlayerMeta();
+    renderVerseCard();
+    updateProgress();
   }
 
   function init() {
@@ -382,7 +506,21 @@
     els.audioTrack = document.getElementById("audioTrack");
     els.audioProgress = document.getElementById("audioProgress");
     els.audioThumb = document.getElementById("audioThumb");
-    els.audioTime = document.getElementById("audioTime");
+    els.audioElapsed = document.getElementById("audioElapsed");
+    els.audioRemaining = document.getElementById("audioRemaining");
+    els.audioPlayer = document.getElementById("audioPlayer");
+    els.audioNextBtn = document.getElementById("audioNextBtn");
+    els.audioPrevBtn = document.getElementById("audioPrevBtn");
+    els.audioRepeatBtn = document.getElementById("audioRepeatBtn");
+    els.playerSpeedBtn = document.getElementById("playerSpeedBtn");
+    els.playerFullscreenBtn = document.getElementById("playerFullscreenBtn");
+    els.playerCollapseBtn = document.getElementById("playerCollapseBtn");
+    els.playerEyeBtn = document.getElementById("playerEyeBtn");
+    els.playerSurahTitle = document.getElementById("playerSurahTitle");
+    els.playerReciterName = document.getElementById("playerReciterName");
+    els.playerChipMeta = document.getElementById("playerChipMeta");
+    els.verseCard = document.getElementById("verseCard");
+    els.verseCardText = document.getElementById("verseCardText");
     els.audioMuteBtn = document.getElementById("audioMuteBtn");
     els.selectCard = document.querySelector(".quran-select-card");
     els.viewCard = document.getElementById("surahViewCard");

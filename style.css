@@ -777,45 +777,133 @@ body.light-theme .custom-dhikr-add { color: #221a06; }
 a.home-card { text-decoration: none; color: inherit; }
 .home-card:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
 
-/* ---------- المشغل الصوتي المخصص ---------- */
+/* ---------- مشغل التلاوة (ورقة داكنة خضراء بسواد وذهبي) ---------- */
 .quran-audio-element { display: none; }
-.audio-player {
-  display: flex; align-items: center; gap: 12px;
-  margin-top: 10px; padding: 8px 14px;
-  background: var(--panel); border: 1px solid var(--border-gold); border-radius: 999px;
-  box-shadow: var(--shadow-card);
+.player-sheet {
+  --sheet-bg: linear-gradient(168deg, #0B2A1A 0%, #061A10 45%, #030D08 100%);
+  --sheet-ink: #F4EFE2;
+  --sheet-muted: #A9B8AC;
+  position: relative; margin-top: 12px; padding: 14px 16px 18px;
+  background: var(--sheet-bg); color: var(--sheet-ink);
+  border: 1px solid var(--border-gold); border-radius: 22px;
+  box-shadow: var(--shadow-deep); overflow: hidden;
 }
-.audio-play-btn {
-  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: none;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  color: #211a06; display: flex; align-items: center; justify-content: center;
-  cursor: pointer; box-shadow: var(--glow-gold);
+.player-sheet::before {
+  content: ""; position: absolute; top: 0; left: 8%; right: 8%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+  opacity: 0.85;
 }
-.audio-play-btn:hover { transform: scale(1.06); }
-.audio-play-btn .icon-svg { width: 20px; height: 20px; }
+body.light-theme .player-sheet {
+  --sheet-bg: linear-gradient(168deg, #123B26 0%, #0A2A1A 50%, #061A10 100%);
+}
+body.theme-green .player-sheet {
+  --sheet-bg: linear-gradient(168deg, #0D3320 0%, #071F13 50%, #04140B 100%);
+}
+.player-sheet:fullscreen { border-radius: 0; overflow-y: auto; padding-top: 28px; }
+.player-handle {
+  width: 44px; height: 4px; border-radius: 999px; margin: 0 auto 14px;
+  background: rgba(233, 203, 110, 0.35);
+}
+.player-head { display: flex; align-items: flex-start; gap: 14px; }
+.player-avatar {
+  flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #2A2008;
+  background: radial-gradient(circle at 35% 30%, var(--gold-pale), var(--gold) 70%);
+  border: 2px solid var(--gold-bright);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.18), 0 0 0 7px rgba(201, 162, 39, 0.08);
+}
+.player-avatar svg { width: 30px; height: 30px; }
+.player-titles { flex: 1; min-width: 0; padding-top: 2px; }
+.player-surah { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; line-height: 1.5; }
+.player-reciter { color: var(--gold-bright); font-weight: 700; font-size: 0.98rem; margin-top: 1px; }
+.player-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.player-chip {
+  font-size: 0.7rem; color: var(--sheet-muted);
+  border: 1px solid rgba(233, 203, 110, 0.35); border-radius: 999px; padding: 3px 10px;
+}
+.player-collapse-btn {
+  flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(233, 203, 110, 0.25);
+  color: var(--gold-bright); display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.player-collapse-btn .icon-svg { width: 18px; height: 18px; transition: transform 0.3s var(--ease); }
+.player-sheet.collapsed .player-collapse-btn .icon-svg { transform: rotate(180deg); }
+.player-sheet.collapsed .player-body { display: none; }
+.player-body { margin-top: 6px; }
+.player-eye-btn {
+  width: 34px; height: 34px; border-radius: 50%; margin-bottom: 8px;
+  background: transparent; border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--sheet-muted); display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.player-eye-btn .icon-svg { width: 17px; height: 17px; }
+.player-eye-btn[aria-pressed="false"] { opacity: 0.45; }
+.verse-card {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(233, 203, 110, 0.32); border-radius: 16px;
+  padding: 20px 18px; margin-bottom: 18px;
+  max-height: 300px; overflow-y: auto;
+}
+.verse-card.hidden { display: none; }
+.verse-card-text {
+  font-family: 'Amiri Quran', 'Amiri', serif;
+  font-size: 1.55rem; line-height: 2.35; text-align: center; color: #FFFFFF;
+}
+.verse-card-text .ayah-end { color: var(--gold-bright); font-size: 1.15rem; }
+@media (max-width: 520px) { .verse-card-text { font-size: 1.32rem; line-height: 2.2; } }
+.player-sheet:fullscreen .verse-card { max-height: 52vh; }
+.player-sheet:fullscreen .verse-card-text { font-size: 2rem; }
 .audio-track {
-  position: relative; flex: 1; height: 6px; border-radius: 999px;
-  background: rgba(128, 128, 128, 0.28); cursor: pointer; direction: ltr;
+  position: relative; height: 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16); cursor: pointer; direction: ltr;
   touch-action: none;
 }
 .audio-progress {
   height: 100%; width: 0%; border-radius: 999px;
-  background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright));
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
 }
 .audio-thumb {
   position: absolute; top: 50%; left: 0%; transform: translate(-50%, -50%);
-  width: 14px; height: 14px; border-radius: 50%;
+  width: 13px; height: 13px; border-radius: 50%;
   background: var(--gold-bright); box-shadow: 0 0 0 3px rgba(233, 203, 110, 0.25);
   pointer-events: none;
 }
-.audio-time { font-size: 0.78rem; color: var(--ink-muted); white-space: nowrap; direction: ltr; }
-.audio-mute-btn {
-  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
-  background: transparent; border: 1px solid var(--border-gold); color: var(--gold-bright);
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
+.player-times {
+  display: flex; justify-content: space-between; direction: ltr;
+  margin-top: 8px; font-size: 0.8rem; color: var(--sheet-muted);
+  font-variant-numeric: tabular-nums;
 }
-.audio-mute-btn:hover { border-color: var(--border-gold-bright); }
-.audio-mute-btn .icon-svg { width: 17px; height: 17px; }
+.player-controls {
+  display: flex; align-items: center; justify-content: center; gap: 26px;
+  direction: ltr; margin-top: 14px;
+}
+.player-circle-btn {
+  flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--sheet-ink); display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.player-circle-btn .icon-svg { width: 21px; height: 21px; }
+.player-circle-btn:hover { border-color: var(--border-gold-bright); }
+.player-circle-btn.active { color: var(--gold-bright); border-color: var(--gold-bright); box-shadow: var(--glow-gold); }
+.player-play-btn {
+  flex-shrink: 0; width: 58px; height: 58px; border: none; background: transparent;
+  color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.player-play-btn .icon-svg { width: 44px; height: 44px; }
+.player-play-btn:hover { transform: scale(1.06); }
+.player-actions {
+  display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 18px;
+}
+.player-pill-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--sheet-ink); border-radius: 999px; padding: 10px 20px;
+  font-family: var(--font-body); font-size: 0.9rem; font-weight: 700; cursor: pointer;
+}
+.player-pill-btn .icon-svg { width: 17px; height: 17px; }
+.player-pill-btn:hover { border-color: var(--border-gold-bright); }
+.player-mute-btn { width: 44px; height: 44px; }
+.player-mute-btn .icon-svg { width: 18px; height: 18px; }
 
 /* ---------- عرض المصحف ---------- */
 .mushaf-page {
