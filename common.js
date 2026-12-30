@@ -3,17 +3,13 @@
 
   var themeToggleBtn = document.getElementById("themeToggleBtn");
 
-  // ---------- الثيمات: داكن / فاتح / أخضر ----------
+  // ---------- الثيمات: رملي / رملي دارك بس ----------
   // كل ثيم له لوحة ألوان تمييز متناسقة معاه بس (مش أي لون مع أي ثيم)
   var THEMES = [
-    { id: "sand",  name: "رملي",  cls: "theme-sand", themeColor: "#F7EBD9",
-      accents: ["gold", "emerald", "teal", "rose"], defaultAccent: "gold" },
-    { id: "dark",  name: "داكن",  cls: "",            themeColor: "#07070A",
-      accents: ["gold", "emerald", "teal", "rose", "blue", "violet", "white"], defaultAccent: "gold" },
-    { id: "light", name: "فاتح",  cls: "light-theme", themeColor: "#F7F2E6",
-      accents: ["emerald", "teal", "rose", "blue", "violet"], defaultAccent: "emerald" },
-    { id: "green", name: "أخضر",  cls: "theme-green", themeColor: "#06130C",
-      accents: ["gold", "emerald", "teal"], defaultAccent: "gold" }
+    { id: "sand",      name: "رملي",      cls: "theme-sand",           themeColor: "#F7EBD9",
+      accents: ["gold"], defaultAccent: "gold" },
+    { id: "sand-dark", name: "رملي دارك", cls: "theme-sand sand-dark", themeColor: "#241407",
+      accents: ["gold"], defaultAccent: "gold" }
   ];
   var MOON_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
   var SUN_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
@@ -29,7 +25,7 @@
     if (!themeToggleBtn) return;
     var content = themeToggleBtn.querySelector(".btn-content");
     if (!content) return;
-    var isLightTheme = theme.id === "light" || theme.id === "sand";
+    var isLightTheme = theme.id === "sand";
     content.innerHTML = (isLightTheme ? SUN_ICON : MOON_ICON) +
       '<span class="theme-name-label">' + theme.name + '</span>';
     themeToggleBtn.title = "الثيم الحالي: " + theme.name + " — اضغط للتبديل";
@@ -37,8 +33,8 @@
 
   function applyTheme(id) {
     var theme = getTheme(id);
-    document.body.classList.remove("light-theme", "theme-green", "theme-sand");
-    if (theme.cls) document.body.classList.add(theme.cls);
+    document.body.classList.remove("light-theme", "theme-green", "theme-sand", "sand-dark");
+    theme.cls.split(" ").forEach(function(c){ if(c) document.body.classList.add(c); });
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme.themeColor);
     try { localStorage.setItem("site_theme", theme.id); } catch (e) {}
@@ -88,7 +84,7 @@
   function currentTheme() {
     var saved = null;
     try { saved = localStorage.getItem("site_theme"); } catch (e) {}
-    return getTheme(saved || "dark");
+    return getTheme(saved || "sand");
   }
 
   function themeAccents(theme) {
@@ -172,7 +168,7 @@
     try { saved = localStorage.getItem("site_accent"); } catch (err) {}
     applyAccent(saved || "gold");
   }
-  initAccentPicker();
+  // منتقي ألوان التمييز اتشال: الهوية الرملية ثابتة بثيمين بس
 
   var developerBtn = document.getElementById("developerBtn") || document.getElementById("developerCard");
   var devModalOverlay = document.getElementById("devModalOverlay");
@@ -207,7 +203,7 @@
     var items = [
       { href: "index.html", label: "الرئيسية", page: "index.html",
         icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>' },
-      { href: "index.html#prayerSection", label: "مواقيت الصلاة", page: "",
+      { href: "index.html#prayerSection", label: "المواقيت", page: "",
         icon: '<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline>' },
       { href: "quran.html", label: "المصحف", page: "quran.html",
         icon: '<path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"></path><path d="M12 6.5v13"></path>' },

@@ -1650,3 +1650,88 @@ body.theme-sand .home-hero { background: none; border: none; box-shadow: none; b
   .section-icon svg { width: 36px; height: 36px; }
   .prayer-name { font-size: .72rem; } .prayer-time { font-size: .66rem; }
 }
+
+/* ===== إصلاحات 2026-12-30 بعد سكرينات موبايل إبراهيم ===== */
+/* الخلفية المائية العشوائية اتشالت نهائيًا */
+.pattern-overlay { display: none !important; }
+/* هيدر الرئيسية: اسم في سطر واحد وأيقونتان بس */
+.hero-top { flex-wrap: nowrap; }
+.hero-brand { flex: 1 1 auto; min-width: 0; }
+.hero-brand-text strong, .hero-brand-text small { white-space: nowrap; }
+.hero-brand-text strong { font-size: 1.3rem; }
+.hero-tools { flex: none; gap: 8px; }
+.hero-tools .theme-btn, .hero-tools .menu-btn {
+  width: 46px; height: 46px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.hero-tools .theme-name-label { display: none; }
+.hero-desert img { height: 215px; object-position: center 62%; }
+/* الشريط السفلي: خمسة متساوية وتسميات قصيرة واضحة */
+.bottom-nav { padding: 0 6px; }
+.bottom-nav-item { min-width: 0; overflow: hidden; }
+.bottom-nav-item span { font-size: .7rem; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.bottom-nav-item.active { background: rgba(196,116,64,.16); }
+/* الهيدر الداخلي: صغير ومرتب، من غير قوس ضخم ولا شعار قديم */
+body.theme-sand .site-header:not(.home-hero) {
+  max-width: 640px; margin: 12px auto 4px; padding: 16px 18px 18px;
+  border-radius: 28px; background: var(--panel);
+  box-shadow: var(--shadow-card); overflow: visible;
+}
+.site-header:not(.home-hero) .top-bar-tools {
+  position: static; margin-bottom: 10px;
+}
+.site-header:not(.home-hero) .arch { display: none; }
+.site-header:not(.home-hero) .site-title { font-size: 1.7rem; margin-top: 0; white-space: nowrap; }
+.site-header:not(.home-hero) .site-subtitle, .site-header:not(.home-hero) p { color: var(--ink-muted); }
+.top-bar-tools .theme-btn, .top-bar-tools .home-btn { white-space: nowrap; flex: none; }
+/* تباين أقوى */
+body.theme-sand { --ink-muted: #66452E; --ink-faint: #7A5A43; }
+body.theme-sand .cat-header h2 { color: var(--gold-deep); }
+body.theme-sand input::placeholder, body.theme-sand textarea::placeholder { color: #8A6A50; opacity: 1; }
+body.theme-sand select, body.theme-sand .surah-dropdown-toggle, body.theme-sand .reciter-picker-btn { color: var(--ink); }
+/* ===== الرملي الدارك: نفس الهوية بألوان ليلية بنية ===== */
+body.theme-sand.sand-dark {
+  --void-1: #241407; --void-2: #180C04;
+  --panel: rgba(56, 32, 16, 0.88); --panel-solid: #382010;
+  --card-bg: linear-gradient(165deg, #402612 0%, #2E1A0B 100%);
+  --card-bg-hover: linear-gradient(165deg, #4A2C14 0%, #382010 100%);
+  --card-bg-done: linear-gradient(165deg, rgba(196,116,64,.30) 0%, #382010 100%);
+  --gold-deep: #E8B183; --gold: #D18A58; --gold-bright: #E0A06A; --gold-pale: #5A3A20;
+  --border-gold: rgba(232,177,131,.28); --border-gold-bright: rgba(232,177,131,.55);
+  --ink: #F7EBD9; --ink-muted: #D8BFA3; --ink-faint: #B99B7E;
+  --shadow-deep: 0 24px 50px -18px rgba(0,0,0,.7);
+  --shadow-card: 0 12px 28px -14px rgba(0,0,0,.65);
+  background:
+    radial-gradient(circle at 12% 4%, rgba(196,116,64,.20), transparent 42%),
+    radial-gradient(circle at 90% 88%, rgba(138,75,42,.22), transparent 45%),
+    linear-gradient(170deg, var(--void-1) 0%, var(--void-2) 100%);
+}
+body.theme-sand.sand-dark .site-header:not(.home-hero),
+body.theme-sand.sand-dark .icon-btn, body.theme-sand.sand-dark .theme-btn,
+body.theme-sand.sand-dark .menu-btn, body.theme-sand.sand-dark .home-btn,
+body.theme-sand.sand-dark .back-btn, body.theme-sand.sand-dark .accent-btn {
+  background: rgba(56,32,16,.92); color: var(--gold-deep);
+}
+body.theme-sand.sand-dark .hero-logo { background: var(--panel-solid); }
+body.theme-sand.sand-dark .hero-date-pill, body.theme-sand.sand-dark .prayer-next-chip { background: rgba(196,116,64,.28); color: #F0D3B2; }
+body.theme-sand.sand-dark .bottom-nav { background: rgba(44,25,12,.96); }
+body.theme-sand.sand-dark .bottom-nav-item.active { background: rgba(196,116,64,.30); color: #F0D3B2; }
+body.theme-sand.sand-dark .side-drawer { background: #2E1A0B; }
+body.theme-sand.sand-dark input, body.theme-sand.sand-dark select, body.theme-sand.sand-dark textarea {
+  background: rgba(36,20,7,.9); color: var(--ink);
+}
+body.theme-sand.sand-dark input::placeholder, body.theme-sand.sand-dark textarea::placeholder { color: #B99B7E; }
+body.theme-sand.sand-dark .tint-sand { background: linear-gradient(170deg,#4A3418,#3A2810); }
+body.theme-sand.sand-dark .tint-peach { background: linear-gradient(170deg,#4A2A1C,#38200F); }
+body.theme-sand.sand-dark .tint-sage { background: linear-gradient(170deg,#33351F,#262815); }
+body.theme-sand.sand-dark .tint-sky { background: linear-gradient(170deg,#26332E,#1C2722); }
+body.theme-sand.sand-dark .tint-cream { background: linear-gradient(170deg,#453016,#34240E); }
+body.theme-sand.sand-dark .tint-rose { background: linear-gradient(170deg,#42291C,#301D12); }
+body.theme-sand.sand-dark .verse-home-actions button { background: var(--panel-solid); }
+body.theme-sand.sand-dark .verse-card { background: var(--card-bg); }
+@media (max-width: 420px) {
+  .hero-brand-text strong { font-size: 1.12rem; }
+  .hero-logo { width: 42px; height: 48px; flex: none; }
+  .hero-desert img { height: 185px; }
+  .bottom-nav-item span { font-size: .66rem; }
+}

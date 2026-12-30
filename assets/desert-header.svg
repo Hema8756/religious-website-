@@ -1,32 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" role="img" aria-label="مسجد وكثبان رملية">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="مسجد ونخيل وكثبان رملية وقت الغروب">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F6DFC2"/><stop offset=".55" stop-color="#EFC39A"/><stop offset="1" stop-color="#E3A97E"/>
+      <stop offset="0" stop-color="#F9E3C2"/><stop offset=".45" stop-color="#F2C894"/><stop offset=".78" stop-color="#E8A878"/><stop offset="1" stop-color="#DD9668"/>
     </linearGradient>
-    <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#D99A67"/><stop offset="1" stop-color="#C47B4A"/>
-    </linearGradient>
-    <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#E8B183"/><stop offset="1" stop-color="#D18A58"/>
-    </linearGradient>
+    <radialGradient id="sunGlow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF3D6" stop-opacity=".95"/><stop offset=".55" stop-color="#FBE3B4" stop-opacity=".55"/><stop offset="1" stop-color="#FBE3B4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="duneFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9B98A"/><stop offset="1" stop-color="#D99A67"/></linearGradient>
+    <linearGradient id="duneMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DEA06E"/><stop offset="1" stop-color="#C47B4A"/></linearGradient>
+    <linearGradient id="duneNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CE8752"/><stop offset="1" stop-color="#A85A30"/></linearGradient>
+    <linearGradient id="mosque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A552E"/><stop offset="1" stop-color="#7A4326"/></linearGradient>
   </defs>
-  <rect width="800" height="220" fill="url(#sky)"/>
-  <circle cx="150" cy="128" r="34" fill="#F9E7C8" opacity=".9"/>
-  <g fill="#8A4B2A" opacity=".92">
-    <path d="M330 178v-52h140v52z"/>
-    <path d="M352 126c0-26 20-34 48-52 28 18 48 26 48 52z"/>
-    <rect x="396" y="52" width="8" height="26" rx="4"/><circle cx="400" cy="48" r="7"/>
-    <rect x="300" y="92" width="16" height="86"/><path d="M296 92l12-26 12 26z"/><circle cx="308" cy="60" r="5"/>
-    <rect x="484" y="92" width="16" height="86"/><path d="M480 92l12-26 12 26z"/><circle cx="492" cy="60" r="5"/>
-    <path d="M386 178v-30a14 16 0 0 1 28 0v30z" fill="#F3D3AC"/>
-    <path d="M348 178v-20a9 11 0 0 1 18 0v20zM434 178v-20a9 11 0 0 1 18 0v20z" fill="#F3D3AC"/>
+  <rect width="800" height="360" fill="url(#sky)"/>
+  <circle cx="205" cy="205" r="120" fill="url(#sunGlow)"/>
+  <circle cx="205" cy="205" r="42" fill="#FDF0D2"/>
+  <g fill="#8A4B2A" opacity=".55">
+    <path d="M120 84q10-9 20 0q10-9 20 0l-4 5q-6-6-16-6t-16 6z"/>
+    <path d="M600 66q8-7 16 0q8-7 16 0l-3 4q-5-5-13-5t-13 5z"/>
+    <path d="M660 104q7-6 14 0q7-6 14 0l-3 4q-4-4-11-4t-11 4z"/>
   </g>
-  <g stroke="#7A4326" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9">
-    <path d="M92 190c2-34 4-58 10-82"/>
-    <path d="M102 108c-20-16-38-18-54-10M102 108c-8-22-24-32-42-34M102 108c4-24 16-36 34-40M102 108c18-14 36-16 52-8M102 108c-2-20 4-34 16-44"/>
-    <path d="M690 196c-2-30-4-50-10-72"/>
-    <path d="M680 124c-18-14-34-16-48-9M680 124c-7-20-21-29-37-31M680 124c4-21 14-32 30-36M680 124c16-12 32-14 46-7"/>
+  <path d="M0 252c130-42 240-18 360 4 140 26 280-30 440-10v114H0z" fill="url(#duneFar)"/>
+  <g fill="url(#mosque)">
+    <rect x="318" y="196" width="164" height="86"/>
+    <path d="M338 196c0-34 28-44 62-68 34 24 62 34 62 68z"/>
+    <rect x="396" y="96" width="8" height="36" rx="4"/><circle cx="400" cy="90" r="8"/>
+    <path d="M400 66a13 13 0 1 0 9 22 10.5 10.5 0 1 1-9-22z" fill="#B4663A"/>
+    <rect x="282" y="150" width="20" height="132"/><path d="M277 150l15-34 15 34z"/><circle cx="292" cy="108" r="6"/>
+    <rect x="498" y="150" width="20" height="132"/><path d="M493 150l15-34 15 34z"/><circle cx="508" cy="108" r="6"/>
+    <rect x="274" y="196" width="36" height="10" rx="5"/><rect x="490" y="196" width="36" height="10" rx="5"/>
+    <path d="M382 282v-44a18 20 0 0 1 36 0v44z" fill="#F6DFC2"/>
+    <path d="M336 282v-28a11 13 0 0 1 22 0v28zM442 282v-28a11 13 0 0 1 22 0v28z" fill="#F6DFC2"/>
+    <circle cx="347" cy="222" r="6" fill="#F6DFC2"/><circle cx="453" cy="222" r="6" fill="#F6DFC2"/>
   </g>
-  <path d="M0 178c140-34 260-8 400 8 150 17 270-22 400-6v40H0z" fill="url(#dune2)"/>
-  <path d="M0 202c170-28 330 4 500-4 120-6 220-16 300-8v30H0z" fill="url(#dune1)"/>
+  <g stroke="#6E3B20" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M150 300c3-52 6-88 14-124"/>
+    <path d="M164 176c-30-24-56-27-80-15M164 176c-12-32-36-47-62-50M164 176c6-35 24-53 50-59M164 176c27-21 53-24 77-12M164 176c-3-30 6-50 24-65"/>
+    <path d="M648 306c-3-46-6-78-14-110"/>
+    <path d="M634 196c-27-21-50-24-71-13M634 196c-11-29-32-42-55-45M634 196c5-31 21-47 45-52M634 196c24-18 47-21 68-10M634 196c-2-26 6-44 21-57"/>
+    <path d="M96 312c2-34 4-58 10-82" stroke-width="5"/>
+    <path d="M106 230c-20-16-38-18-54-10M106 230c-8-22-24-32-42-34M106 230c4-24 16-36 34-40M106 230c18-14 36-16 52-8" stroke-width="5"/>
+    <path d="M712 314c-2-32-4-54-9-76" stroke-width="5"/>
+    <path d="M703 238c-18-14-34-16-48-9M703 238c-7-20-21-29-37-31M703 238c4-21 14-32 30-36M703 238c16-12 32-14 46-7" stroke-width="5"/>
+  </g>
+  <path d="M0 292c150-36 290-6 430 10 140 16 250-24 370-8v66H0z" fill="url(#duneMid)"/>
+  <path d="M0 330c180-30 340 6 510-4 110-6 200-18 290-10v44H0z" fill="url(#duneNear)"/>
+  <g stroke="#8A4B2A" stroke-width="3" stroke-linecap="round" opacity=".35" fill="none">
+    <path d="M60 322c60-12 130-12 200-2M470 338c70-10 150-10 230 0"/>
+  </g>
 </svg>
