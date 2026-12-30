@@ -6,6 +6,8 @@
   // ---------- الثيمات: داكن / فاتح / أخضر ----------
   // كل ثيم له لوحة ألوان تمييز متناسقة معاه بس (مش أي لون مع أي ثيم)
   var THEMES = [
+    { id: "sand",  name: "رملي",  cls: "theme-sand", themeColor: "#F7EBD9",
+      accents: ["gold", "emerald", "teal", "rose"], defaultAccent: "gold" },
     { id: "dark",  name: "داكن",  cls: "",            themeColor: "#07070A",
       accents: ["gold", "emerald", "teal", "rose", "blue", "violet", "white"], defaultAccent: "gold" },
     { id: "light", name: "فاتح",  cls: "light-theme", themeColor: "#F7F2E6",
@@ -27,7 +29,7 @@
     if (!themeToggleBtn) return;
     var content = themeToggleBtn.querySelector(".btn-content");
     if (!content) return;
-    var isLightTheme = theme.id === "light";
+    var isLightTheme = theme.id === "light" || theme.id === "sand";
     content.innerHTML = (isLightTheme ? SUN_ICON : MOON_ICON) +
       '<span class="theme-name-label">' + theme.name + '</span>';
     themeToggleBtn.title = "الثيم الحالي: " + theme.name + " — اضغط للتبديل";
@@ -35,7 +37,7 @@
 
   function applyTheme(id) {
     var theme = getTheme(id);
-    document.body.classList.remove("light-theme", "theme-green");
+    document.body.classList.remove("light-theme", "theme-green", "theme-sand");
     if (theme.cls) document.body.classList.add(theme.cls);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme.themeColor);
@@ -47,8 +49,15 @@
 
   function initTheme() {
     var saved = null;
-    try { saved = localStorage.getItem("site_theme"); } catch (e) {}
-    applyTheme(saved || "dark");
+    try {
+      // ترحيل مرة واحدة: التصميم الرملي بقى الافتراضي باختيار المطوّر
+      if (!localStorage.getItem("site_theme_sand_default")) {
+        localStorage.setItem("site_theme_sand_default", "1");
+        localStorage.setItem("site_theme", "sand");
+      }
+      saved = localStorage.getItem("site_theme");
+    } catch (e) {}
+    applyTheme(saved || "sand");
   }
 
   if (themeToggleBtn) {

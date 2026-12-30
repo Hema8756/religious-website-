@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" role="img" aria-label="مسجد وكثبان رملية">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6DFC2"/><stop offset=".55" stop-color="#EFC39A"/><stop offset="1" stop-color="#E3A97E"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D99A67"/><stop offset="1" stop-color="#C47B4A"/>
+    </linearGradient>
+    <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E8B183"/><stop offset="1" stop-color="#D18A58"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="220" fill="url(#sky)"/>
+  <circle cx="150" cy="128" r="34" fill="#F9E7C8" opacity=".9"/>
+  <g fill="#8A4B2A" opacity=".92">
+    <path d="M330 178v-52h140v52z"/>
+    <path d="M352 126c0-26 20-34 48-52 28 18 48 26 48 52z"/>
+    <rect x="396" y="52" width="8" height="26" rx="4"/><circle cx="400" cy="48" r="7"/>
+    <rect x="300" y="92" width="16" height="86"/><path d="M296 92l12-26 12 26z"/><circle cx="308" cy="60" r="5"/>
+    <rect x="484" y="92" width="16" height="86"/><path d="M480 92l12-26 12 26z"/><circle cx="492" cy="60" r="5"/>
+    <path d="M386 178v-30a14 16 0 0 1 28 0v30z" fill="#F3D3AC"/>
+    <path d="M348 178v-20a9 11 0 0 1 18 0v20zM434 178v-20a9 11 0 0 1 18 0v20z" fill="#F3D3AC"/>
+  </g>
+  <g stroke="#7A4326" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M92 190c2-34 4-58 10-82"/>
+    <path d="M102 108c-20-16-38-18-54-10M102 108c-8-22-24-32-42-34M102 108c4-24 16-36 34-40M102 108c18-14 36-16 52-8M102 108c-2-20 4-34 16-44"/>
+    <path d="M690 196c-2-30-4-50-10-72"/>
+    <path d="M680 124c-18-14-34-16-48-9M680 124c-7-20-21-29-37-31M680 124c4-21 14-32 30-36M680 124c16-12 32-14 46-7"/>
+  </g>
+  <path d="M0 178c140-34 260-8 400 8 150 17 270-22 400-6v40H0z" fill="url(#dune2)"/>
+  <path d="M0 202c170-28 330 4 500-4 120-6 220-16 300-8v30H0z" fill="url(#dune1)"/>
+</svg>
