@@ -207,14 +207,14 @@
     var items = [
       { href: "index.html", label: "الرئيسية", page: "index.html",
         icon: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>' },
-      { href: "quran.html", label: "القرآن", page: "quran.html",
+      { href: "index.html#prayerSection", label: "مواقيت الصلاة", page: "",
+        icon: '<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline>' },
+      { href: "quran.html", label: "المصحف", page: "quran.html",
         icon: '<path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"></path><path d="M12 6.5v13"></path>' },
       { href: "zikr.html", label: "الأذكار", page: "zikr.html",
-        icon: '<circle cx="12" cy="12" r="8.5" stroke-width="2" stroke-dasharray="0.1 4.2"></circle><circle cx="12" cy="12" r="3"></circle>' },
-      { href: "ramadan.html", label: "رمضان", page: "ramadan.html",
-        icon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path><path d="M18 3l.7 1.8 1.8.7-1.8.7L18 8l-.7-1.8-1.8-.7 1.8-.7L18 3z"></path>' },
-      { href: "tasbih.html", label: "المسبحة", page: "tasbih.html",
-        icon: '<circle cx="12" cy="12" r="8.5" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 4.6"></circle><circle cx="12" cy="12" r="3"></circle>' }
+        icon: '<circle cx="12" cy="11" r="7.5" stroke-width="2.6" stroke-dasharray="0.1 3.9"></circle><path d="M12 18.5v3"></path>' },
+      { href: "#", label: "المزيد", page: "", more: true,
+        icon: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"></circle>' }
     ];
     var current = (location.pathname.split("/").pop() || "index.html").split("?")[0];
     var nav = document.createElement("nav");
@@ -224,12 +224,18 @@
     for (var i = 0; i < items.length; i++) {
       var isActive = current === items[i].page;
       html += '<a class="bottom-nav-item' + (isActive ? " active" : "") + '" href="' + items[i].href + '"' +
-        (isActive ? ' aria-current="page"' : "") + '>' +
+        (isActive ? ' aria-current="page"' : "") + (items[i].more ? ' data-more="1"' : "") + '>' +
         '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + items[i].icon + '</svg>' +
         "<span>" + items[i].label + "</span></a>";
     }
     nav.innerHTML = html;
     document.body.appendChild(nav);
+    var moreBtn = nav.querySelector("[data-more]");
+    if (moreBtn) moreBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var mb = document.getElementById("menuBtn");
+      if (mb) mb.click();
+    });
   })();
 
   // خلفية الموقع: كلمة "الله" عائمة بكثافة عالية بدل نجوم العنصر الأصلي

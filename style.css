@@ -1573,3 +1573,80 @@ body.theme-sand .site-footer { border-top-color: var(--border-gold); }
   body.theme-sand .site-header { margin-inline: 12px; border-radius: 150px 150px 24px 24px; padding-top: 52px; }
   body.theme-sand .home-card { border-radius: 96px 96px 20px 20px; }
 }
+
+/* ===== الرئيسية بنفس ترتيب صورة التصميم السادس ===== */
+.home-hero { text-align: right; padding: 18px 18px 0; max-width: 640px; margin: 0 auto; }
+body.theme-sand .home-hero { background: none; border: none; box-shadow: none; border-radius: 0; overflow: visible; padding: 18px 18px 0; }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.hero-brand { display: flex; align-items: center; gap: 10px; color: var(--gold-deep); }
+.hero-logo { width: 52px; height: 58px; display: grid; place-items: center; border: 1.5px solid var(--border-gold-bright); border-radius: 26px 26px 14px 14px; background: var(--panel); }
+.hero-logo svg { width: 30px; height: 30px; }
+.hero-brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.hero-brand-text strong { font-family: var(--font-display); font-size: 1.45rem; }
+.hero-brand-text small { color: var(--ink-muted); letter-spacing: .04em; }
+.hero-tools { display: flex; align-items: center; gap: 8px; }
+.hero-tools .theme-btn, .hero-tools .menu-btn { padding: 8px 10px; }
+.hero-round-btn, .hero-avatar { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--panel-solid); border: 1px solid var(--border-gold); color: var(--gold-deep); box-shadow: var(--shadow-card); }
+.hero-avatar svg { width: 26px; height: 26px; }
+.hero-dot { position: absolute; top: 8px; inset-inline-end: 10px; width: 8px; height: 8px; border-radius: 50%; background: #C47440; }
+.hero-greeting-small { margin-top: 20px; color: var(--ink-muted); font-size: .95rem; }
+.hero-greeting { font-family: var(--font-display); font-size: clamp(1.7rem, 6vw, 2.3rem); color: var(--ink); margin-top: 2px; }
+.hero-date-pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 14px; border-radius: 999px; background: rgba(196,116,64,.16); color: var(--gold-deep); font-weight: 700; font-size: .85rem; }
+.hero-desert { margin-top: 16px; border-radius: 190px 190px 26px 26px; overflow: hidden; border: 1px solid var(--border-gold); box-shadow: var(--shadow-card); }
+.hero-desert img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: center bottom; }
+.home-main { padding-top: 18px; }
+.prayer-arch-card { position: relative; text-align: center; padding: 54px 16px 20px; margin-top: 6px; background: var(--card-bg); border: 1px solid var(--border-gold-bright); border-radius: 50% 50% 26px 26px / 120px 120px 26px 26px; box-shadow: var(--shadow-card); }
+.prayer-location { position: absolute; top: 18px; inset-inline: 0; display: flex; justify-content: center; align-items: center; gap: 6px; color: var(--gold-deep); }
+.prayer-location span { display: flex; flex-direction: column; line-height: 1.3; }
+.prayer-location small { color: var(--ink-muted); }
+.prayer-next-chip { display: inline-block; padding: 4px 14px; border-radius: 999px; background: rgba(196,116,64,.16); color: var(--gold-deep); font-weight: 700; font-size: .82rem; }
+.prayer-next-name { font-family: var(--font-display); font-size: 2rem; margin-top: 8px; color: var(--ink); }
+.prayer-next-time { color: var(--ink-muted); font-size: .9rem; min-height: 1.2em; }
+.countdown-boxes { display: flex; justify-content: center; align-items: flex-start; gap: 8px; margin: 12px 0 18px; }
+.cd-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cd-cell strong { min-width: 58px; padding: 9px 6px; border-radius: 12px; background: linear-gradient(160deg, #9A552E, #7A4326); color: #FFF6E8; font-size: 1.35rem; letter-spacing: .06em; box-shadow: var(--shadow-card); }
+.cd-cell small { color: var(--ink-muted); font-weight: 700; }
+.cd-colon { font-size: 1.4rem; font-weight: 800; color: var(--gold-deep); padding-top: 8px; }
+.prayer-row { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 4px; }
+.prayer-row .prayer-card { padding: 12px 2px 10px; border-radius: 16px; border: 1px solid transparent; background: transparent; box-shadow: none; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.prayer-row .prayer-card + .prayer-card { border-inline-start: 1px dashed var(--border-gold); border-radius: 0; }
+.prayer-row .prayer-card.next { background: linear-gradient(165deg, #C47440, #A85A30); color: #FFF6E8; border-radius: 18px; box-shadow: var(--shadow-card); }
+.prayer-icon svg { width: 22px; height: 22px; }
+.prayer-name { font-weight: 700; font-size: .82rem; }
+.prayer-time { font-size: .78rem; opacity: .9; white-space: nowrap; }
+.prayer-next-badge { display: none; }
+.verse-home-card { display: flex; gap: 14px; align-items: center; margin-top: 18px; padding: 18px; background: var(--card-bg); border: 1px solid var(--border-gold); border-radius: 26px; box-shadow: var(--shadow-card); }
+.verse-arch-icon { flex: none; width: 62px; height: 72px; display: grid; place-items: center; border-radius: 32px 32px 16px 16px; background: linear-gradient(165deg, #C47440, #A85A30); color: #FFF6E8; }
+.verse-arch-icon svg { width: 32px; height: 32px; }
+.verse-home-body { flex: 1; min-width: 0; }
+.verse-home-label { color: var(--gold-deep); font-weight: 800; font-size: .85rem; }
+.verse-home-actions { display: flex; flex-direction: column; gap: 10px; }
+.verse-home-actions button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--border-gold); background: var(--panel-solid); color: var(--gold-deep); display: grid; place-items: center; cursor: pointer; }
+.sections-head { display: flex; justify-content: space-between; align-items: center; margin: 26px 2px 14px; }
+.sections-head h2 { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); }
+.sections-head a { color: var(--gold-deep); font-weight: 700; text-decoration: none; }
+.sections-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+.section-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 30px 6px 16px; border-radius: 90px 90px 20px 20px; border: 1px solid var(--border-gold); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-card); transition: transform .25s var(--ease); }
+.section-card:active { transform: scale(.97); }
+.section-card strong { font-family: var(--font-display); font-size: 1.08rem; }
+.section-card small { color: var(--ink-muted); font-size: .74rem; }
+.section-icon { color: var(--gold-deep); margin-bottom: 6px; }
+.section-icon svg { width: 44px; height: 44px; }
+.tint-sand { background: linear-gradient(170deg,#F6E3C4,#EFD3AC); } .tint-peach { background: linear-gradient(170deg,#F3D9C8,#EBC3A8); }
+.tint-sage { background: linear-gradient(170deg,#E4E7D2,#D3D9B8); } .tint-sky { background: linear-gradient(170deg,#E2E8E4,#CBDAD2); }
+.tint-cream { background: linear-gradient(170deg,#F8ECD8,#F0DCC0); } .tint-rose { background: linear-gradient(170deg,#EFE0D2,#E2C9B4); }
+.taammul-banner { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 16px; border-radius: 24px; overflow: hidden; text-decoration: none; color: #FFF6E8; background: linear-gradient(120deg, #8A4B2A, #B4663A); box-shadow: var(--shadow-card); }
+.taammul-img { flex: none; width: 104px; height: 92px; border-radius: 52px 52px 16px 16px; overflow: hidden; border: 1px solid rgba(255,246,232,.5); }
+.taammul-img img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
+.taammul-text { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.taammul-text strong { font-family: var(--font-display); font-size: 1.3rem; }
+.taammul-btn { margin-top: 6px; padding: 6px 16px; border-radius: 999px; background: #FFF6E8; color: #8A4B2A; font-weight: 800; font-size: .85rem; }
+.taammul-moon { position: absolute; top: 14px; inset-inline-end: 16px; width: 24px; height: 24px; opacity: .9; }
+@media (max-width: 420px) {
+  .hero-brand-text strong { font-size: 1.15rem; } .hero-logo { width: 44px; height: 50px; }
+  .hero-tools .theme-btn .theme-name-label { display: none; }
+  .hero-desert img { height: 150px; }
+  .sections-grid { gap: 10px; } .section-card { padding-top: 24px; border-radius: 70px 70px 18px 18px; }
+  .section-icon svg { width: 36px; height: 36px; }
+  .prayer-name { font-size: .72rem; } .prayer-time { font-size: .66rem; }
+}
