@@ -1931,3 +1931,15 @@ body.theme-noor .hero-desert,body.theme-noor .taammul-banner{display:none}
   body.theme-noor .theme-name-label{display:none}
   body.theme-noor .verse-text{font-size:1.3rem}
 }
+
+/* ---------- إصلاح التنقل: قائمة جانبية وشريط سفلي متناسقان ---------- */
+.side-drawer { z-index: 90; width: min(330px, 88vw); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.drawer-overlay { z-index: 80; }
+.drawer-link { min-height: 52px; box-sizing: border-box; }
+.drawer-link.active { background: rgba(201,162,39,.14); color: var(--gold-bright); }
+.drawer-link-text { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.drawer-link-desc { font-size:.78rem; font-weight:500; color:var(--ink-muted); white-space:normal; }
+.bottom-nav { z-index: 60; height:64px; }
+.bottom-nav-item { height:64px; font-size:.68rem; overflow:hidden; }
+.bottom-nav-item span { max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:380px){ .bottom-nav{left:8px;right:8px;padding:0 4px} .bottom-nav-item{font-size:.62rem} .bottom-nav-item .icon-svg{width:20px;height:20px} }

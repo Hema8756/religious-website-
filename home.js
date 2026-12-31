@@ -349,7 +349,7 @@
   // ---------- تشغيل ----------
   initVerseOfDay();
   initAdhkarPreview();
-  initDrawer();
+  // القائمة الجانبية بقت في common.js لكل الصفحات
   initGovSelect();
   initDevOpenButtons();
   loadPrayerTimes();

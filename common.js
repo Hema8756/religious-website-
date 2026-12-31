@@ -196,6 +196,76 @@
     });
   }
 
+
+  // ---------- القائمة الجانبية (كل الصفحات) ----------
+  var DRAWER_LINKS = [
+    ["index.html", "الرئيسية", "الصفحة الرئيسية"],
+    ["quran.html", "القرآن الكريم", "قراءة وتلاوة صوتية"],
+    ["tafsir.html", "تفسير القرآن الكريم", "تفسير صوتي من عشرات المفسرين"],
+    ["hadith.html", "الأحاديث النبوية", "موسوعة الدرر السنية"],
+    ["zikr.html?cat=morning", "أذكار الصباح", "من الفجر إلى الشروق"],
+    ["zikr.html?cat=evening", "أذكار المساء", "من العصر إلى الغروب"],
+    ["zikr.html?cat=afterPrayer", "بعد الصلاة", "أذكار تُقال عقب كل صلاة"],
+    ["zikr.html?cat=sleep", "أذكار النوم", "أذكار تُقال عند النوم"],
+    ["zikr.html?cat=daily", "الحياة اليومية", "أذكار من حصن المسلم"],
+    ["zikr.html?cat=misc", "أدعية متنوعة", "أدعية لمواقف مختلفة"],
+    ["tasbih.html", "المسبحة", "مسبحة إلكترونية للأذكار"],
+    ["index.html#prayerSection", "مواقيت الصلاة", "مواقيت محافظتك والعدّاد"],
+    ["ramadan.html", "رمضان والعيدان", "أدعية رمضان وتكبيرات العيدين"]
+  ];
+  function ensureDrawer() {
+    var drawer = document.getElementById("sideDrawer");
+    var overlay = document.getElementById("drawerOverlay");
+    if (drawer && overlay) return { drawer: drawer, overlay: overlay };
+    overlay = document.createElement("div");
+    overlay.className = "drawer-overlay"; overlay.id = "drawerOverlay";
+    drawer = document.createElement("nav");
+    drawer.className = "side-drawer"; drawer.id = "sideDrawer";
+    drawer.setAttribute("aria-label", "أقسام الموقع");
+    var current = (location.pathname.split("/").pop() || "index.html");
+    var html = '<div class="drawer-head"><span class="drawer-title">أقسام الموقع</span>' +
+      '<button class="drawer-close" id="drawerCloseBtn" type="button" aria-label="إغلاق القائمة">' +
+      '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+      '<div class="drawer-links">';
+    for (var i = 0; i < DRAWER_LINKS.length; i++) {
+      var href = DRAWER_LINKS[i][0];
+      var active = href.split("?")[0].split("#")[0] === current && href.indexOf("?") === -1 && href.indexOf("#") === -1;
+      html += '<a class="drawer-link' + (active ? " active" : "") + '" href="' + href + '">' +
+        '<span class="drawer-link-text"><span>' + DRAWER_LINKS[i][1] + '</span>' +
+        '<span class="drawer-link-desc">' + DRAWER_LINKS[i][2] + '</span></span></a>';
+    }
+    html += '<a class="drawer-link" href="index.html#developer"><span class="drawer-link-text"><span>عن المطور</span>' +
+      '<span class="drawer-link-desc">تواصل مع مطوّر التطبيق</span></span></a></div>';
+    drawer.innerHTML = html;
+    document.body.appendChild(overlay);
+    document.body.appendChild(drawer);
+    return { drawer: drawer, overlay: overlay };
+  }
+  function openDrawer() {
+    var d = ensureDrawer();
+    d.drawer.classList.add("open");
+    d.overlay.classList.add("open");
+    document.body.classList.add("drawer-open");
+  }
+  function closeDrawer() {
+    var drawer = document.getElementById("sideDrawer");
+    var overlay = document.getElementById("drawerOverlay");
+    if (drawer) drawer.classList.remove("open");
+    if (overlay) overlay.classList.remove("open");
+    document.body.classList.remove("drawer-open");
+  }
+  (function initDrawer() {
+    var d = ensureDrawer();
+    var menuBtn = document.getElementById("menuBtn");
+    if (menuBtn) menuBtn.addEventListener("click", openDrawer);
+    d.overlay.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
+    d.drawer.addEventListener("click", function (e) {
+      if (e.target.closest && e.target.closest(".drawer-close, a.drawer-link, #developerBtn")) closeDrawer();
+    });
+    if (location.hash === "#developer" && devModalOverlay) devModalOverlay.classList.add("open");
+  })();
+
   // ---------- شريط التنقل السفلي (ثابت في كل الصفحات) ----------
   (function initBottomNav() {
     if (document.querySelector(".bottom-nav")) return;
@@ -217,7 +287,8 @@
     nav.setAttribute("aria-label", "التنقل الرئيسي");
     var html = "";
     for (var i = 0; i < items.length; i++) {
-      var isActive = current === items[i].page;
+      var secondary = ["tafsir.html","hadith.html","tasbih.html","ramadan.html"];
+      var isActive = current === items[i].page || (items[i].more && secondary.indexOf(current) !== -1);
       html += '<a class="bottom-nav-item' + (isActive ? " active" : "") + '" href="' + items[i].href + '"' +
         (isActive ? ' aria-current="page"' : "") + (items[i].more ? ' data-more="1"' : "") + '>' +
         '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + items[i].icon + '</svg>' +
@@ -228,8 +299,7 @@
     var moreBtn = nav.querySelector("[data-more]");
     if (moreBtn) moreBtn.addEventListener("click", function (e) {
       e.preventDefault();
-      var mb = document.getElementById("menuBtn");
-      if (mb) mb.click();
+      openDrawer();
     });
   })();
 
