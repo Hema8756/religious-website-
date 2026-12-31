@@ -10,8 +10,25 @@
   var AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
   var AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   var AR_WEEKDAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-  var CACHE_KEY = "noor_prayer_v1";
-  var API_URL = "https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5";
+  var CACHE_KEY = "noor_prayer_v2";
+  var GOVS = {
+    "القاهرة":"Cairo","الجيزة":"Giza","الإسكندرية":"Alexandria","الدقهلية":"Mansoura",
+    "البحر الأحمر":"Hurghada","البحيرة":"Damanhur","الفيوم":"Faiyum","الغربية":"Tanta",
+    "الإسماعيلية":"Ismailia","المنوفية":"Shibin El Kom","القليوبية":"Banha","الشرقية":"Zagazig",
+    "أسوان":"Aswan","أسيوط":"Asyut","بني سويف":"Beni Suef","بورسعيد":"Port Said",
+    "دمياط":"Damietta","جنوب سيناء":"Sharm El Sheikh","المنيا":"Minya","قنا":"Qena",
+    "سوهاج":"Sohag","الأقصر":"Luxor","السويس":"Suez","كفر الشيخ":"Kafr El Sheikh",
+    "مطروح":"Marsa Matruh","شمال سيناء":"Arish","الوادي الجديد":"Kharga"
+  };
+  function currentGov() {
+    var g = null;
+    try { g = localStorage.getItem("noor_gov"); } catch (e) {}
+    return (g && GOVS[g]) ? g : "القاهرة";
+  }
+  function apiUrl() {
+    return "https://api.aladhan.com/v1/timingsByCity?city=" +
+      encodeURIComponent(GOVS[currentGov()]) + "&country=Egypt&method=5";
+  }
 
   // ترتيب الصلوات كما تظهر في الشبكة (الشروق للعرض فقط)
   var PRAYERS = [
@@ -88,7 +105,7 @@
     });
     if (saveBtn) saveBtn.addEventListener("click", function () {
       try { localStorage.setItem("noor_saved_verse", JSON.stringify(v)); } catch (e) {}
-      saveBtn.style.color = "#B4663A"; saveBtn.title = "تم حفظ الآية";
+      saveBtn.style.color = "#0B7A55"; saveBtn.title = "تم حفظ الآية";
     });
   }
 
@@ -122,7 +139,7 @@
       var raw = localStorage.getItem(CACHE_KEY);
       if (!raw) return null;
       var data = JSON.parse(raw);
-      if (data && data.date === todayKey(new Date())) return data;
+      if (data && data.date === todayKey(new Date()) && data.gov === currentGov()) return data;
     } catch (e) {}
     return null;
   }
@@ -233,8 +250,8 @@
     var note = $("prayerNote");
     if (note) {
       note.textContent = data && data.hijri
-        ? "مواقيت القاهرة — الهيئة المصرية العامة للمساحة"
-        : "مواقيت القاهرة — تحقق من الاتصال لتحديثها";
+        ? "مواقيت " + currentGov() + " — الهيئة المصرية العامة للمساحة"
+        : "مواقيت " + currentGov() + " — تحقق من الاتصال لتحديثها";
     }
     tickCountdown();
   }
@@ -247,12 +264,13 @@
     }
     // محاولة الجلب من الشبكة
     if (typeof fetch === "undefined") { applyPrayerData(null); return; }
-    fetch(API_URL)
+    fetch(apiUrl())
       .then(function (res) { return res.json(); })
       .then(function (json) {
         if (!json || json.status !== "OK" || !json.data || !json.data.timings) throw new Error("bad response");
         var d = json.data;
         var data = {
+          gov: currentGov(),
           date: d.date.gregorian.date, // DD-MM-YYYY
           timings: d.timings,
           hijri: d.date.hijri ? {
@@ -304,10 +322,36 @@
     if (devBtn) devBtn.addEventListener("click", closeDrawer);
   }
 
+  function initGovSelect() {
+    var sel = $("govSelect");
+    var loc = $("prayerLocationName");
+    if (loc) loc.textContent = currentGov() + "، مصر";
+    if (!sel) return;
+    sel.value = currentGov();
+    sel.addEventListener("change", function () {
+      try { localStorage.setItem("noor_gov", sel.value); } catch (e) {}
+      if (loc) loc.textContent = sel.value + "، مصر";
+      cachedData = null; lastNextKey = null;
+      loadPrayerTimes();
+    });
+  }
+
+  function initDevOpenButtons() {
+    var btns = document.querySelectorAll(".dev-open-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        var b = $("developerBtn");
+        if (b) b.click();
+      });
+    }
+  }
+
   // ---------- تشغيل ----------
   initVerseOfDay();
   initAdhkarPreview();
   initDrawer();
+  initGovSelect();
+  initDevOpenButtons();
   loadPrayerTimes();
   renderTopStrip(null); // التاريخ الميلادي فورًا حتى قبل وصول الهجري
   setInterval(tickCountdown, 1000);

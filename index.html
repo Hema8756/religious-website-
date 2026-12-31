@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="منصة إسلامية تجمع بين الأذكار والقرآن الكريم والمسبحة الإلكترونية في تجربة عصرية وسريعة. أذكار الصباح والمساء، قرآن كريم بتلاوات صوتية، تفسير وأحاديث.">
-<meta name="theme-color" content="#F7EBD9">
+<meta name="theme-color" content="#0B5D43">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
@@ -17,44 +17,126 @@
 <meta name="twitter:title" content="نُورُ الْإِيمَانِ | الأذكار والقرآن الكريم">
 <meta name="twitter:description" content="منصة إسلامية تجمع بين الأذكار والقرآن الكريم والمسبحة الإلكترونية في تجربة عصرية وسريعة. أذكار الصباح والمساء، قرآن كريم بتلاوات صوتية، تفسير وأحاديث.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/Hema8756/religious-website-/main/assets/preview.svg">
-<title>حصن المسلم والقرآن الكريم — نُورُ الْإِيمَانِ</title>
+<title>نُورُ الْإِيمَانِ – القرآن الكريم والأذكار ومواقيت الصلاة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=33">
 </head>
 <body>
-
-<div class="pattern-overlay"></div>
-
-<header class="site-header home-hero">
+<header class="site-header home-hero ref-hero">
   <div class="hero-top">
-    <div class="hero-brand">
-      <span class="hero-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.5 2.2 6 5.4 6 9v9H6v-9c0-3.6 2.5-6.8 6-9z"/><path d="M12 8.2a3.4 3.4 0 1 0 3.4 3.4A2.7 2.7 0 0 1 12 8.2z"/></svg></span>
-      <span class="hero-brand-text"><strong>نُورُ الْإِيمَانِ</strong><small>Noor Al-Iman</small></span>
-    </div>
+    <div class="hero-brand"><span class="hero-logo"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="13" fill="#0B5D43"/><path d="M31 12a11 11 0 1 0 5 14.6A13 13 0 0 1 31 12z" fill="#E9CB6E"/><path d="M15 35c3-2 6-2 9 0 3-2 6-2 9 0v-9c-3-2-6-2-9 0-3-2-6-2-9 0z" fill="#fff"/></svg></span>
+      <span class="hero-brand-text"><strong>نُورُ الْإِيمَانِ</strong><small>Noor Al-Iman</small></span></div>
     <div class="hero-tools">
       <button id="themeToggleBtn" class="theme-btn" title="تبديل الثيم"><span class="btn-content"></span></button>
-      <button id="menuBtn" class="menu-btn" title="القائمة" aria-label="فتح القائمة"><span class="btn-content"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></span></button>
+      <button id="menuBtn" class="menu-btn" title="القائمة" aria-label="فتح القائمة"><span class="btn-content"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button>
     </div>
   </div>
-  <p class="hero-greeting-small">السلام عليكم ورحمة الله</p>
-  <h1 class="hero-greeting" id="greetingTitle">مساء النور والطمأنينة</h1>
-  <div class="hero-date-pill">
-    <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-    <span id="hijriDate"></span><span class="hero-date-sep">|</span><span id="gregDate"></span>
+  <p class="hero-basmala">بسم الله الرحمن الرحيم</p>
+  <h1 class="hero-title">نور الإيمان</h1>
+  <p class="hero-greeting-small" id="greetingTitle">السلام عليكم ورحمة الله</p>
+  <p class="hero-desc">دليلك لتلاوة القرآن الكريم، والأذكار اليومية، ومواقيت الصلاة، في تجربة سريعة وبسيطة على موبايلك.</p>
+  <div class="hero-date-pill"><span id="hijriDate"></span><span class="hero-date-sep">|</span><span id="gregDate"></span></div>
+  <div class="hero-cta">
+    <a class="cta-btn primary" href="quran.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>اقرأ القرآن</span></a>
+    <a class="cta-btn" href="zikr.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7.5" stroke-width="2.6" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3"/></svg><span>الأذكار</span></a>
   </div>
-  <div class="hero-desert"><img src="assets/desert-header.svg" alt="مسجد ونخيل وكثبان رملية"></div>
+  <nav class="quick-links" aria-label="روابط سريعة">
+    <a href="#prayerSection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span>المواقيت</span></a>
+    <a href="tasbih.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7.5" stroke-width="2.6" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3"/></svg><span>السبحة</span></a>
+    <a href="ramadan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>رمضان</span></a>
+    <a href="tafsir.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>التفسير</span></a>
+    <a href="hadith.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg><span>الأحاديث</span></a>
+  </nav>
+  <ul class="hero-stats">
+    <li><strong>١١٤</strong><span>سورة</span></li>
+    <li><strong>٦٠٤</strong><span>صفحة مصحف</span></li>
+    <li><strong>٦</strong><span>مواقيت صلاة</span></li>
+    <li><strong>٦</strong><span>أقسام أذكار</span></li>
+  </ul>
+  <a class="hero-art-wrap" href="quran.html" aria-label="فتح القرآن الكريم"><svg class="hero-art" viewBox="0 0 800 340" role="img" aria-label="مسجد وهلال ومصحف">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E7A55"/><stop offset="1" stop-color="#063B2A"/></linearGradient></defs>
+<rect width="800" height="340" rx="28" fill="url(#hg)"/>
+<circle cx="660" cy="78" r="42" fill="#E9CB6E" opacity=".9"/><circle cx="682" cy="66" r="38" fill="#0A5C40"/>
+<g fill="#FFFFFF" opacity=".85"><circle cx="90" cy="60" r="3"/><circle cx="180" cy="40" r="2.4"/><circle cx="300" cy="70" r="2.8"/><circle cx="520" cy="46" r="2.4"/><circle cx="590" cy="110" r="2"/></g>
+<g fill="#04291D"><rect x="300" y="210" width="200" height="130"/><path d="M400 118c42 34 66 58 66 92H334c0-34 24-58 66-92z"/><rect x="396" y="86" width="8" height="42"/><circle cx="400" cy="80" r="9"/>
+<rect x="238" y="168" width="26" height="172"/><path d="M251 118l18 50h-36z"/><rect x="536" y="168" width="26" height="172"/><path d="M549 118l18 50h-36z"/></g>
+<g fill="#E9CB6E"><rect x="384" y="258" width="32" height="82" rx="16"/><rect x="330" y="246" width="20" height="30" rx="10"/><rect x="450" y="246" width="20" height="30" rx="10"/></g>
+<path d="M0 340c140-46 260-58 400-40s260 8 400-24v64z" fill="#052E20"/>
+<g transform="translate(96 218)"><path d="M0 34c28-16 56-16 84 0 28-16 56-16 84 0v62c-28-16-56-16-84 0-28-16-56-16-84 0z" fill="#FFF8E6"/><path d="M84 34v62" stroke="#C9A227" stroke-width="4"/><path d="M16 48c18-9 36-10 52-2M16 66c18-9 36-10 52-2M100 46c16-8 34-7 52 2M100 64c16-8 34-7 52 2" stroke="#0B5D43" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+</svg><span class="hero-art-caption">المصحف الشريف — لفتح السور والآيات ‹</span></a>
+  <a class="ramadan-banner" href="ramadan.html">
+    <span class="ramadan-banner-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+    <span class="ramadan-banner-text"><strong>رمضان والعيدان</strong><small>العدّاد، الأدعية، ليلة القدر، وتكبيرات العيدين — كله في صفحة واحدة</small></span>
+    <span class="ramadan-banner-btn">افتح صفحة رمضان ‹</span>
+  </a>
 </header>
 
 <main class="home-main">
-  <section class="prayer-arch-card" id="prayerSection" aria-label="مواقيت الصلاة">
-    <div class="prayer-location">
-      <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-      <span><strong>مواقيت الصلاة</strong><small>القاهرة، مصر</small></span>
+  <section class="verse-home-card" id="verseSection" aria-label="آية اليوم">
+    <span class="verse-arch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg></span>
+    <div class="verse-home-body">
+      <span class="verse-home-label">آية اليوم</span>
+      <p class="verse-text" id="verseText"></p>
+      <p class="verse-ref" id="verseRef"></p>
+    </div>
+    <div class="verse-home-actions">
+      <button type="button" id="verseShareBtn" title="مشاركة الآية" aria-label="مشاركة الآية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg></button>
+      <button type="button" id="verseSaveBtn" title="حفظ الآية" aria-label="حفظ الآية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    </div>
+  </section>
+
+  <div class="browse-head">
+    <span class="browse-eyebrow">تصفح الموقع</span>
+    <h2>أقسام <em>الموقع</em></h2>
+    <p>كل الأقسام مرتبة في مجموعات واضحة.</p>
+  </div>
+
+  <section class="section-group" aria-label="القرآن والعلم">
+    <div class="group-head"><h3>القرآن والعلم</h3><span>٣ أقسام</span></div>
+    <div class="group-grid">
+      <a class="group-card" href="quran.html"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span class="group-card-text"><strong>القرآن الكريم</strong><small>تلاوة وحفظ وتدبر</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="tafsir.html"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><span class="group-card-text"><strong>التفسير</strong><small>تفسير ميسر للآيات</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="hadith.html"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L6.6 19.6l1-6L3.3 9.4l6-.9z"/></svg></span><span class="group-card-text"><strong>الأحاديث النبوية</strong><small>بحث في السنة النبوية</small></span><span class="group-card-arrow">‹</span></a>
+    </div>
+  </section>
+
+  <section class="section-group" aria-label="العبادة والأذكار">
+    <div class="group-head"><h3>العبادة والأذكار</h3><span>٤ أقسام</span></div>
+    <div class="group-grid">
+      <a class="group-card" href="zikr.html"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7.5" stroke-width="2.6" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3"/></svg></span><span class="group-card-text"><strong>الأذكار</strong><small>صباح ومساء ونوم</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="zikr.html?cat=misc"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11.5V6a1.5 1.5 0 0 1 3 0v4V4.5a1.5 1.5 0 0 1 3 0V10V5a1.5 1.5 0 0 1 3 0v6"/><path d="M7 11.5a4.5 4.5 0 0 0 4.5 7h1A5.5 5.5 0 0 0 18 13V11"/></svg></span><span class="group-card-text"><strong>الأدعية</strong><small>أدعية مأثورة ونافعة</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="#prayerSection"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><span class="group-card-text"><strong>مواقيت الصلاة</strong><small>حسب محافظتك</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="tasbih.html"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7.5" stroke-width="2.6" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3"/></svg></span><span class="group-card-text"><strong>المسبحة</strong><small>عدّ التسبيح بالخرز</small></span><span class="group-card-arrow">‹</span></a>
+    </div>
+  </section>
+
+  <section class="section-group" aria-label="أدوات وأقسام">
+    <div class="group-head"><h3>أدوات وأقسام</h3><span>٤ أقسام</span></div>
+    <div class="group-grid">
+      <a class="group-card" href="ramadan.html"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span><span class="group-card-text"><strong>رمضان والعيدان</strong><small>العدّاد والأدعية والتكبيرات</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="#verseSection"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><span class="group-card-text"><strong>آية اليوم</strong><small>آية جديدة كل يوم</small></span><span class="group-card-arrow">‹</span></a>
+      <a class="group-card" href="#adhkarSection"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="7.5" stroke-width="2.6" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3"/></svg></span><span class="group-card-text"><strong>من الأذكار</strong><small>مختارات من أذكار الصباح</small></span><span class="group-card-arrow">‹</span></a>
+      <button type="button" class="group-card dev-open-btn"><span class="group-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg></span><span class="group-card-text"><strong>عن المطور</strong><small>تواصل مع مطوّر الموقع</small></span><span class="group-card-arrow">‹</span></button>
+    </div>
+  </section>
+
+  <section class="home-section" id="adhkarSection" aria-label="من الأذكار">
+    <h2 class="home-section-title">من الأذكار</h2>
+    <div id="adhkarPreviewList"></div>
+    <a class="section-more-link" href="zikr.html?cat=morning">عرض كل أذكار الصباح ←</a>
+  </section>
+
+  <section class="prayer-arch-card ref-prayer" id="prayerSection" aria-label="مواقيت الصلاة">
+    <div class="prayer-head">
+      <h2>مواقيت الصلاة</h2>
+      <label class="gov-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="prayerLocationName">القاهرة، مصر</span>
+        <select id="govSelect" aria-label="اختر المحافظة"><option value="القاهرة">القاهرة</option><option value="الجيزة">الجيزة</option><option value="الإسكندرية">الإسكندرية</option><option value="الدقهلية">الدقهلية</option><option value="البحر الأحمر">البحر الأحمر</option><option value="البحيرة">البحيرة</option><option value="الفيوم">الفيوم</option><option value="الغربية">الغربية</option><option value="الإسماعيلية">الإسماعيلية</option><option value="المنوفية">المنوفية</option><option value="القليوبية">القليوبية</option><option value="الشرقية">الشرقية</option><option value="أسوان">أسوان</option><option value="أسيوط">أسيوط</option><option value="بني سويف">بني سويف</option><option value="بورسعيد">بورسعيد</option><option value="دمياط">دمياط</option><option value="جنوب سيناء">جنوب سيناء</option><option value="المنيا">المنيا</option><option value="قنا">قنا</option><option value="سوهاج">سوهاج</option><option value="الأقصر">الأقصر</option><option value="السويس">السويس</option><option value="كفر الشيخ">كفر الشيخ</option><option value="مطروح">مطروح</option><option value="شمال سيناء">شمال سيناء</option><option value="الوادي الجديد">الوادي الجديد</option></select>
+      </label>
     </div>
     <span class="prayer-next-chip">الصلاة القادمة</span>
-    <h2 class="prayer-next-name" id="nextPrayerLabel">جارٍ التحميل…</h2>
+    <h3 class="prayer-next-name" id="nextPrayerLabel">جارٍ التحميل…</h3>
     <p class="prayer-next-time" id="nextPrayerTime"></p>
     <div class="countdown-boxes" dir="ltr" aria-label="العد التنازلي للصلاة القادمة">
       <span class="cd-cell"><strong id="cdH">٠٠</strong><small>ساعة</small></span><span class="cd-colon">:</span>
@@ -63,41 +145,6 @@
     </div>
     <div class="prayer-grid prayer-row" id="prayerGrid"></div>
     <p class="prayer-note" id="prayerNote">جارٍ تحميل مواقيت اليوم…</p>
-  </section>
-
-  <section class="verse-home-card" aria-label="آية اليوم">
-    <span class="verse-arch-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg></span>
-    <div class="verse-home-body">
-      <span class="verse-home-label">آية اليوم</span>
-      <p class="verse-text" id="verseText"></p>
-      <p class="verse-ref" id="verseRef"></p>
-    </div>
-    <div class="verse-home-actions">
-      <button type="button" id="verseShareBtn" title="مشاركة الآية" aria-label="مشاركة الآية"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="5.5" r="2.6"/><circle cx="17" cy="18.5" r="2.6"/><path d="M8.3 10.8l6.4-4M8.3 13.2l6.4 4"/></svg></button>
-      <button type="button" id="verseSaveBtn" title="حفظ الآية" aria-label="حفظ الآية"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>
-    </div>
-  </section>
-
-  <div class="sections-head"><h2>تصفح الأقسام</h2><a href="zikr.html">عرض الكل ‹</a></div>
-  <nav class="sections-grid" aria-label="أقسام الموقع">
-    <a class="section-card tint-sand" href="quran.html"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13M5 20.5h14"/></svg></span><strong>القرآن</strong><small>المصحف الشريف</small></a>
-    <a class="section-card tint-peach" href="zikr.html"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="11" r="7.5" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3" stroke-width="1.8"/></svg></span><strong>الأذكار</strong><small>حصنك اليومي</small></a>
-    <a class="section-card tint-sage" href="zikr.html?cat=misc"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21c-2.5-2.8-3.5-6-3.5-9.5C4.5 8 6 5.5 8 4c1.2 2.4 1.8 5.4 1.8 8.6L11 21zM16 21c2.5-2.8 3.5-6 3.5-9.5C19.5 8 18 5.5 16 4c-1.2 2.4-1.8 5.4-1.8 8.6L13 21z"/></svg></span><strong>الأدعية</strong><small>أدعية مأثورة</small></a>
-    <a class="section-card tint-sky" href="tafsir.html"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.8 5.5 9.2 5 7.5 5S4.2 5.5 3 6.5v13C4.2 18.5 5.8 18 7.5 18s3.3.5 4.5 1.5c1.2-1 2.8-1.5 4.5-1.5s3.3.5 4.5 1.5v-13C19.8 5.5 18.2 5 16.5 5S13.2 5.5 12 6.5z"/><path d="M12 6.5v13"/></svg></span><strong>التفسير</strong><small>تفسير ميسر</small></a>
-    <a class="section-card tint-cream" href="hadith.html"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c3 1.9 5 4.6 5 8v3H7v-3c0-3.4 2-6.1 5-8z"/><path d="M5 19h14M12 15v4M12 4V2.5"/></svg></span><strong>الأحاديث</strong><small>من السنة النبوية</small></a>
-    <a class="section-card tint-rose" href="tasbih.html"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="11" r="7.5" stroke-dasharray="0.1 3.9"/><path d="M12 18.5v3" stroke-width="1.8"/></svg></span><strong>المسبحة</strong><small>سبّح واذكر الله</small></a>
-  </nav>
-
-  <a class="taammul-banner" href="quran.html">
-    <span class="taammul-img"><img src="assets/desert-header.svg" alt=""></span>
-    <span class="taammul-text"><strong>تأملات قرآنية</strong><small>اقرأ وتدبر كتاب الله كل يوم</small><span class="taammul-btn">اقرأ الآن ‹</span></span>
-    <svg class="taammul-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  </a>
-
-  <section class="home-section" aria-label="من الأذكار">
-    <h2 class="home-section-title">من الأذكار</h2>
-    <div id="adhkarPreviewList"></div>
-    <a class="section-more-link" href="zikr.html?cat=morning">عرض كل أذكار الصباح ←</a>
   </section>
 </main>
 
@@ -163,8 +210,8 @@
   <p>«الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ»</p>
 </footer>
 
-<script defer src="common.js?v=18"></script>
+<script defer src="common.js?v=19"></script>
 <script defer src="zikr-data.js?v=8"></script>
-<script defer src="home.js?v=3"></script>
+<script defer src="home.js?v=4"></script>
 </body>
 </html>

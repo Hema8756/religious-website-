@@ -3,13 +3,12 @@
 
   var themeToggleBtn = document.getElementById("themeToggleBtn");
 
-  // ---------- الثيمات: رملي / رملي دارك بس ----------
-  // كل ثيم له لوحة ألوان تمييز متناسقة معاه بس (مش أي لون مع أي ثيم)
+  // ---------- الثيمات: فاتح / دارك من نفس الهوية الزمردية ----------
   var THEMES = [
-    { id: "sand",      name: "رملي",      cls: "theme-sand",           themeColor: "#F7EBD9",
-      accents: ["gold"], defaultAccent: "gold" },
-    { id: "sand-dark", name: "رملي دارك", cls: "theme-sand sand-dark", themeColor: "#241407",
-      accents: ["gold"], defaultAccent: "gold" }
+    { id: "noor",      name: "فاتح", cls: "theme-noor",           themeColor: "#0B5D43",
+      accents: ["emerald"], defaultAccent: "emerald" },
+    { id: "noor-dark", name: "دارك", cls: "theme-noor noor-dark", themeColor: "#071A12",
+      accents: ["emerald"], defaultAccent: "emerald" }
   ];
   var MOON_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
   var SUN_ICON = '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>';
@@ -25,7 +24,7 @@
     if (!themeToggleBtn) return;
     var content = themeToggleBtn.querySelector(".btn-content");
     if (!content) return;
-    var isLightTheme = theme.id === "sand";
+    var isLightTheme = theme.id === "noor";
     content.innerHTML = (isLightTheme ? SUN_ICON : MOON_ICON) +
       '<span class="theme-name-label">' + theme.name + '</span>';
     themeToggleBtn.title = "الثيم الحالي: " + theme.name + " — اضغط للتبديل";
@@ -33,7 +32,7 @@
 
   function applyTheme(id) {
     var theme = getTheme(id);
-    document.body.classList.remove("light-theme", "theme-green", "theme-sand", "sand-dark");
+    document.body.classList.remove("light-theme", "theme-green", "theme-sand", "sand-dark", "theme-noor", "noor-dark");
     theme.cls.split(" ").forEach(function(c){ if(c) document.body.classList.add(c); });
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme.themeColor);
@@ -46,14 +45,14 @@
   function initTheme() {
     var saved = null;
     try {
-      // ترحيل مرة واحدة: التصميم الرملي بقى الافتراضي باختيار المطوّر
-      if (!localStorage.getItem("site_theme_sand_default")) {
-        localStorage.setItem("site_theme_sand_default", "1");
-        localStorage.setItem("site_theme", "sand");
+      // ترحيل مرة واحدة: الهوية الجديدة بقت الافتراضية باختيار المطوّر
+      if (!localStorage.getItem("site_theme_noor_default")) {
+        localStorage.setItem("site_theme_noor_default", "1");
+        localStorage.setItem("site_theme", "noor");
       }
       saved = localStorage.getItem("site_theme");
     } catch (e) {}
-    applyTheme(saved || "sand");
+    applyTheme(saved || "noor");
   }
 
   if (themeToggleBtn) {
@@ -84,7 +83,7 @@
   function currentTheme() {
     var saved = null;
     try { saved = localStorage.getItem("site_theme"); } catch (e) {}
-    return getTheme(saved || "sand");
+    return getTheme(saved || "noor");
   }
 
   function themeAccents(theme) {
@@ -168,7 +167,7 @@
     try { saved = localStorage.getItem("site_accent"); } catch (err) {}
     applyAccent(saved || "gold");
   }
-  // منتقي ألوان التمييز اتشال: الهوية الرملية ثابتة بثيمين بس
+  // منتقي ألوان التمييز اتشال: الهوية ثابتة بثيمين بس
 
   var developerBtn = document.getElementById("developerBtn") || document.getElementById("developerCard");
   var devModalOverlay = document.getElementById("devModalOverlay");
@@ -234,28 +233,7 @@
     });
   })();
 
-  // خلفية الموقع: كلمة "الله" عائمة بكثافة عالية بدل نجوم العنصر الأصلي
-  // From Uiverse.io by jaykdoe - https://uiverse.io/jaykdoe/tasty-dragon-12
-  (function initBackgroundWords() {
-    var overlay = document.querySelector(".pattern-overlay");
-    if (!overlay || overlay.querySelector(".bg-word")) return;
-    var COUNT = 70;
-    for (var i = 0; i < COUNT; i++) {
-      var word = document.createElement("span");
-      word.className = "bg-word";
-      word.textContent = "الله";
-      word.setAttribute("aria-hidden", "true");
-      var size = 16 + Math.random() * 28; // 16–44px
-      var rise = 80 + Math.random() * 70; // 80–150s
-      var twinkle = 3 + Math.random() * 4; // 3–7s
-      word.style.left = (2 + Math.random() * 94).toFixed(1) + "%";
-      word.style.top = (Math.random() * 100).toFixed(1) + "%";
-      word.style.fontSize = size.toFixed(0) + "px";
-      word.style.animationDuration = rise.toFixed(0) + "s, " + twinkle.toFixed(1) + "s";
-      word.style.animationDelay = (-Math.random() * rise).toFixed(0) + "s, " + (-Math.random() * twinkle).toFixed(1) + "s";
-      overlay.appendChild(word);
-    }
-  })();
+  // الخلفية نظيفة بلا كلمات عائمة
 
   // IndexedDB — تحديث الإصدار والمخازن
   var DB_NAME = "noor_al_iman_db";
